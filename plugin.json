@@ -1,5 +1,5 @@
 {
   "name": "stickman-short-drama-factory",
-  "version": "3.2.0",
-  "description": "30 秒竖屏（9:16）纯血 2D 极简暗黑实心白线火柴人 YouTube Shorts 原创剧本创作与豆包 Seedance 2.5 强直出提示词插件（v3.2 去浮夸特效 + 四关深度互动回应 + 90° 过肩神运镜）。"
+  "version": "4.0.0",
+  "description": "对标 @mindframeanim 的纯血 2D 极简暗黑火柴人 YouTube Shorts 双引擎工厂：包含 Skia 60fps V2 自由分镜导演代码引擎（code-studio，支持手持晃动/前3秒强Hook/多风内置BGM/6大空间/26种动作）与豆包 Seedance 2.5 v3.2 提示词技能。"
 }

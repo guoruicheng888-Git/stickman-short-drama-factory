@@ -1,0 +1,270 @@
+{
+  "stage": "director",
+  "output_name": "v2_ep02_100_player_button",
+  "title": "THE 100-PLAYER BUTTON",
+  "pace": 1.15,
+  "handheld": 0.38,
+  "beat_zoom": 0.025,
+  "audio": {
+    "bgm": "synth",
+    "style": "tension",
+    "bpm": 128.0,
+    "drop_time": 12.8,
+    "bgm_volume": 0.36
+  },
+  "shots": [
+    {
+      "duration": 3.4,
+      "bg_style": "grid_lab",
+      "transition_in": "zoom_out_hit",
+      "camera": { "x": [[0, 540]], "y": [[0, 960]], "zoom": [[0, 1.04], [3.4, 1.10]] },
+      "shakes": [[0.2, 24, 0.45]],
+      "sfx": [
+        { "time": 0.15, "kind": "vine_boom", "amp": 1.0 },
+        { "time": 1.5, "kind": "heartbeat", "amp": 0.85 }
+      ],
+      "elements": [
+        { "type": "crowd_grid", "cx": 540, "cy": 1090, "cols": 10, "rows": 10, "spacing_x": 86, "spacing_y": 72, "alive_keyframes": [[0, 100], [3.4, 100]], "hole_center": true },
+        { "type": "big_button", "x": 540, "y": 1150, "scale": 0.78, "label": "$1M" }
+      ],
+      "actors": [],
+      "overlays": [
+        { "start": 0.05, "end": 3.4, "style": "alert_banner", "text": "PRESS = $1M  |  1 DIES", "color": "white", "y": 250, "size": 52, "w": 880, "h": 96 },
+        { "start": 1.1, "end": 3.4, "style": "hook_slam", "text": "100 PLAYERS. WHO PRESSES?", "color": "gold", "y": 400, "size": 58 }
+      ]
+    },
+    {
+      "duration": 4.4,
+      "bg_style": "grid_lab",
+      "transition_in": "whip_zoom",
+      "camera": { "x": [[0, 540]], "y": [[0, 980]], "zoom": [[0, 1.15], [4.4, 1.22]] },
+      "sfx": [
+        { "time": 0.5, "kind": "pop", "amp": 0.6 },
+        { "time": 1.6, "kind": "pop", "amp": 0.6 },
+        { "time": 2.7, "kind": "pop", "amp": 0.6 }
+      ],
+      "elements": [
+        { "type": "ground", "y": 1380 },
+        { "type": "big_button", "x": 540, "y": 1380, "scale": 1.0, "label": "$1M" }
+      ],
+      "actors": [
+        { "x": 220, "y": 1380, "scale": 1.0, "facing": 1, "actions": [[0, 4.4, "point_mock"]] },
+        { "x": 380, "y": 1380, "scale": 0.98, "facing": 1, "actions": [[0, 4.4, "idle"]] },
+        { "x": 810, "y": 1380, "scale": 1.0, "facing": -1, "actions": [[0, 4.4, "shield_stand"]] }
+      ],
+      "bubbles": [
+        { "start": 0.4, "end": 2.1, "x": 230, "y": 1100, "text": "NOT ME.", "color": "white", "border_color": "white" },
+        { "start": 1.5, "end": 3.3, "x": 400, "y": 1030, "text": "NEVER.", "color": "white", "border_color": "white" },
+        { "start": 2.6, "end": 4.3, "x": 800, "y": 1100, "text": "TOO RISKY.", "color": "gray", "border_color": "gray" }
+      ],
+      "overlays": []
+    },
+    {
+      "duration": 4.2,
+      "bg_style": "alert_red",
+      "transition_in": "flash_red",
+      "camera": { "x": [[0, 540]], "y": [[0, 990]], "zoom": [[0, 1.18], [1.7, 1.30]] },
+      "shakes": [[1.7, 32, 0.55]],
+      "bursts": [
+        { "time": 1.75, "x": 540, "y": 1280, "count": 24, "rgb": [255, 64, 52], "max_r": 240 }
+      ],
+      "sfx": [
+        { "time": 1.65, "kind": "button_click", "amp": 1.0 },
+        { "time": 1.7, "kind": "alarm", "amp": 0.9 },
+        { "time": 2.0, "kind": "cash", "amp": 0.9 }
+      ],
+      "elements": [
+        { "type": "ground", "y": 1380 },
+        { "type": "big_button", "x": 540, "y": 1380, "scale": 1.05, "label": "$1M", "press_times": [1.7] },
+        { "type": "cash_pile", "x": 380, "y": 1380, "count_keyframes": [[0, 0], [1.8, 0], [3.5, 22]] }
+      ],
+      "actors": [
+        { "x_keyframes": [[0, 140], [1.1, 415], [4.2, 415]], "y": 1380, "scale": 1.06, "facing": 1, "color": "white", "accessory": "tie", "badge_spans": [[2.0, 4.2, "+$1M", "gold"]], "actions": [[0, 1.1, "run"], [1.1, 2.5, "press_button"], [2.5, 4.2, "cheer"]] }
+      ],
+      "bubbles": [
+        { "start": 0.4, "end": 1.6, "x": 320, "y": 1090, "text": "JUST ONCE!", "color": "red", "border_color": "red" }
+      ],
+      "overlays": []
+    },
+    {
+      "duration": 4.8,
+      "bg_style": "grid_lab",
+      "transition_in": "flash_red",
+      "camera": { "x": [[0, 540]], "y": [[0, 960]], "zoom": [[0, 1.05], [4.8, 1.08]] },
+      "shakes": [[0.4, 18, 0.35]],
+      "sfx": [
+        { "time": 0.4, "kind": "vine_boom", "amp": 0.95 }
+      ],
+      "elements": [
+        {
+          "type": "bar_chart", "x": 90, "y": 320, "w": 900, "h": 155,
+          "bars": [
+            { "label": "ALIVE", "color": "white", "max": 100, "keyframes": [[0, 100], [0.5, 99], [4.8, 99]] },
+            { "label": "PRESSES", "color": "red", "max": 100, "keyframes": [[0, 0], [0.5, 1], [4.8, 1]] }
+          ]
+        },
+        { "type": "crowd_grid", "cx": 540, "cy": 1150, "cols": 10, "rows": 10, "spacing_x": 86, "spacing_y": 72, "alive_keyframes": [[0, 100], [0.4, 99], [4.8, 99]], "hole_center": true },
+        { "type": "big_button", "x": 540, "y": 1200, "scale": 0.78, "label": "$1M" }
+      ],
+      "actors": [],
+      "overlays": [
+        { "start": 0.6, "end": 4.6, "style": "hook_slam", "text": "HE ACTUALLY GOT $1M.", "color": "gold", "y": 570, "size": 64 }
+      ]
+    },
+    {
+      "duration": 5.8,
+      "bg_style": "alert_red",
+      "transition_in": "whip_zoom",
+      "camera": { "x": [[0, 540]], "y": [[0, 980]], "zoom": [[0, 1.12], [5.8, 1.24]] },
+      "shakes": [[0.8, 16, 0.25], [1.9, 18, 0.25], [3.1, 20, 0.25], [4.3, 24, 0.3]],
+      "sfx": [
+        { "time": 0.8, "kind": "button_click", "amp": 0.85 },
+        { "time": 1.9, "kind": "button_click", "amp": 0.9 },
+        { "time": 2.0, "kind": "cash", "amp": 0.7 },
+        { "time": 3.1, "kind": "button_click", "amp": 0.95 },
+        { "time": 4.3, "kind": "button_click", "amp": 1.0 }
+      ],
+      "elements": [
+        { "type": "ground", "y": 1380 },
+        { "type": "cash_pile", "x": 540, "y": 1380, "count_keyframes": [[0, 14], [5.8, 70]] },
+        { "type": "big_button", "x": 540, "y": 1380, "scale": 1.05, "label": "$1M", "press_times": [0.8, 1.9, 3.1, 4.3] }
+      ],
+      "actors": [
+        { "x_keyframes": [[0, 220], [1.4, 410], [5.8, 410]], "y": 1380, "scale": 1.0, "facing": 1, "actions": [[0, 1.4, "run"], [1.4, 3.0, "press_button"], [3.0, 5.8, "press_button"]] },
+        { "x_keyframes": [[0, 880], [2.4, 670], [5.8, 670]], "y": 1380, "scale": 1.0, "facing": -1, "actions": [[0, 2.4, "run"], [2.4, 4.0, "press_button"], [4.0, 5.8, "press_button"]] },
+        { "x_keyframes": [[0, 80], [3.4, 300], [5.8, 300]], "y": 1380, "scale": 0.96, "facing": 1, "color": "gray", "actions": [[0, 3.4, "run"], [3.4, 5.8, "cheer"]] }
+      ],
+      "bubbles": [
+        { "start": 0.5, "end": 2.5, "x": 380, "y": 1090, "text": "MY TURN!!", "color": "red", "border_color": "red" },
+        { "start": 2.2, "end": 4.6, "x": 690, "y": 1090, "text": "MOVE!!", "color": "gold", "border_color": "gold" }
+      ]
+    },
+    {
+      "duration": 5.8,
+      "bg_style": "alert_red",
+      "transition_in": "flash_red",
+      "camera": { "x": [[0, 540]], "y": [[0, 960]], "zoom": [[0, 1.05], [5.8, 1.12]] },
+      "shakes": [[0.8, 18, 0.3], [2.2, 22, 0.3], [3.8, 26, 0.35]],
+      "sfx": [
+        { "time": 0.8, "kind": "alarm", "amp": 0.8 },
+        { "time": 2.4, "kind": "boom", "amp": 0.85 },
+        { "time": 4.0, "kind": "alarm", "amp": 0.85 }
+      ],
+      "elements": [
+        {
+          "type": "bar_chart", "x": 90, "y": 320, "w": 900, "h": 155,
+          "bars": [
+            { "label": "ALIVE", "color": "white", "max": 100, "keyframes": [[0, 92], [5.8, 28]] },
+            { "label": "PRESSES", "color": "red", "max": 100, "keyframes": [[0, 8], [5.8, 72]] }
+          ]
+        },
+        { "type": "crowd_grid", "cx": 540, "cy": 1150, "cols": 10, "rows": 10, "spacing_x": 86, "spacing_y": 72, "alive_keyframes": [[0, 92], [5.8, 28]], "hole_center": true },
+        { "type": "big_button", "x": 540, "y": 1200, "scale": 0.78, "label": "$1M", "press_times": [0.8, 2.2, 3.8] }
+      ],
+      "actors": [],
+      "overlays": [
+        { "start": 1.0, "end": 5.4, "style": "flash_stamp", "text": "GREED TOOK OVER.", "color": "red", "y": 570, "size": 68 }
+      ]
+    },
+    {
+      "duration": 5.8,
+      "bg_style": "alert_red",
+      "transition_in": "hard_cut",
+      "camera": { "x": [[0, 540]], "y": [[0, 960]], "zoom": [[0, 1.06], [5.8, 1.15]] },
+      "shakes": [[1.0, 20, 0.35], [3.0, 26, 0.4], [4.8, 28, 0.4]],
+      "sfx": [
+        { "time": 1.0, "kind": "boom", "amp": 0.85 },
+        { "time": 3.0, "kind": "boom", "amp": 0.9 }
+      ],
+      "elements": [
+        {
+          "type": "bar_chart", "x": 90, "y": 320, "w": 900, "h": 155,
+          "bars": [
+            { "label": "ALIVE", "color": "white", "max": 100, "keyframes": [[0, 28], [5.8, 2]] },
+            { "label": "PRESSES", "color": "red", "max": 100, "keyframes": [[0, 72], [5.8, 98]] }
+          ]
+        },
+        { "type": "crowd_grid", "cx": 540, "cy": 1150, "cols": 10, "rows": 10, "spacing_x": 86, "spacing_y": 72, "alive_keyframes": [[0, 28], [5.8, 2]], "hole_center": true },
+        { "type": "big_button", "x": 540, "y": 1200, "scale": 0.78, "label": "$1M", "press_times": [1.0, 3.0, 4.8] }
+      ],
+      "actors": [],
+      "overlays": [
+        { "start": 1.2, "end": 5.5, "style": "hook_slam", "text": "ONLY 2 LEFT.", "color": "white", "y": 570, "size": 78 }
+      ]
+    },
+    {
+      "duration": 5.8,
+      "bg_style": "abyss",
+      "transition_in": "whip_zoom",
+      "camera": { "x": [[0, 540]], "y": [[0, 980]], "zoom": [[0, 1.10], [5.8, 1.25]] },
+      "sfx": [
+        { "time": 0.8, "kind": "heartbeat", "amp": 0.9 },
+        { "time": 2.4, "kind": "pop", "amp": 0.6 },
+        { "time": 3.8, "kind": "pop", "amp": 0.6 }
+      ],
+      "elements": [
+        { "type": "ground", "y": 1380 },
+        { "type": "cash_pile", "x": 540, "y": 1380, "count_keyframes": [[0, 130], [5.8, 130]] },
+        { "type": "big_button", "x": 540, "y": 1380, "scale": 1.08, "label": "$1M" }
+      ],
+      "actors": [
+        { "x": 340, "y": 1380, "scale": 1.06, "facing": 1, "badge": "$49M", "badge_color": "gold", "actions": [[0, 5.8, "idle"]] },
+        { "x": 740, "y": 1380, "scale": 1.06, "facing": -1, "badge": "$49M", "badge_color": "gold", "actions": [[0, 5.8, "point_mock"]] }
+      ],
+      "bubbles": [
+        { "start": 0.9, "end": 3.2, "x": 340, "y": 1070, "text": "STOP! WE WIN!", "color": "white", "border_color": "white" },
+        { "start": 3.1, "end": 5.6, "x": 740, "y": 1070, "text": "ONE MORE?", "color": "red", "border_color": "red" }
+      ]
+    },
+    {
+      "duration": 5.2,
+      "bg_style": "alert_red",
+      "transition_in": "flash_red",
+      "camera": { "x": [[0, 540]], "y": [[0, 980]], "zoom": [[0, 1.22], [1.6, 1.32]] },
+      "shakes": [[1.5, 36, 0.7]],
+      "bursts": [
+        { "time": 1.6, "x": 395, "y": 1250, "count": 24, "rgb": [255, 55, 45], "max_r": 230 },
+        { "time": 1.65, "x": 685, "y": 1250, "count": 24, "rgb": [255, 55, 45], "max_r": 230 }
+      ],
+      "sfx": [
+        { "time": 1.5, "kind": "button_click", "amp": 1.0 },
+        { "time": 1.55, "kind": "vine_boom", "amp": 1.0 }
+      ],
+      "elements": [
+        { "type": "ground", "y": 1380 },
+        { "type": "cash_pile", "x": 540, "y": 1380, "count_keyframes": [[0, 140], [5.2, 140]] },
+        { "type": "big_button", "x": 540, "y": 1380, "scale": 1.08, "label": "$1M", "press_times": [1.5] }
+      ],
+      "actors": [
+        { "x": 405, "y": 1380, "scale": 1.06, "facing": 1, "alpha_keyframes": [[0, 255], [1.7, 255], [2.4, 0]], "actions": [[0, 1.5, "press_button"], [1.5, 5.2, "fly_back"]] },
+        { "x": 675, "y": 1380, "scale": 1.06, "facing": -1, "alpha_keyframes": [[0, 255], [1.7, 255], [2.4, 0]], "actions": [[0, 1.5, "press_button"], [1.5, 5.2, "fly_back"]] }
+      ],
+      "bubbles": [
+        { "start": 0.4, "end": 1.5, "x": 540, "y": 1030, "text": "MINE!!", "color": "red", "border_color": "red" }
+      ]
+    },
+    {
+      "duration": 6.0,
+      "bg_style": "abyss",
+      "transition_in": "flash_white",
+      "camera": { "x": [[0, 540]], "y": [[0, 960]], "zoom": [[0, 1.08], [6.0, 0.98]] },
+      "sfx": [],
+      "elements": [
+        {
+          "type": "bar_chart", "x": 90, "y": 320, "w": 900, "h": 155,
+          "bars": [
+            { "label": "ALIVE", "color": "red", "max": 100, "keyframes": [[0, 0], [6.0, 0]] },
+            { "label": "PRESSES", "color": "gold", "max": 100, "keyframes": [[0, 100], [6.0, 100]] }
+          ]
+        },
+        { "type": "ground", "y": 1380 },
+        { "type": "cash_pile", "x": 540, "y": 1380, "count_keyframes": [[0, 140], [6.0, 140]] },
+        { "type": "big_button", "x": 540, "y": 1380, "scale": 1.05, "label": "$100M" }
+      ],
+      "actors": [],
+      "overlays": [
+        { "start": 0.5, "end": 6.0, "style": "cold_ending", "text": "GREED WON.\nNOBODY LIVED.", "color": "red", "y": 720, "size": 76 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,223 @@
+{
+  "stage": "director",
+  "output_name": "v2_ep03_only_one_key",
+  "title": "ONLY ONE KEY",
+  "pace": 1.10,
+  "handheld": 0.45,
+  "beat_zoom": 0.024,
+  "audio": {
+    "bgm": "synth",
+    "style": "tension",
+    "bpm": 128.0,
+    "drop_time": 26.0,
+    "bgm_volume": 0.38
+  },
+  "shots": [
+    {
+      "duration": 3.3,
+      "bg_style": "alert_red",
+      "transition_in": "zoom_out_hit",
+      "camera": { "x": [[0, 540]], "y": [[0, 1140]], "zoom": [[0, 1.12], [3.3, 1.24]] },
+      "shakes": [[0.2, 24, 0.55], [1.6, 18, 0.45]],
+      "sfx": [
+        { "time": 0.1, "kind": "alarm", "amp": 0.9 },
+        { "time": 0.2, "kind": "vine_boom", "amp": 1.0 },
+        { "time": 1.2, "kind": "splash", "amp": 0.7 }
+      ],
+      "elements": [
+        { "type": "chamber", "left_x": 140, "right_x": 940, "floor_y": 1560, "ceil_y": 460 },
+        { "type": "water_level", "left_x": 140, "right_x": 940, "bottom_y": 1570, "y_keyframes": [[0, 1280], [3.3, 1210]] }
+      ],
+      "actors": [
+        { "x": 450, "y": 1560, "scale": 1.05, "facing": 1, "color": "pure_white", "actions": [[0, 3.3, "push_down"]] },
+        { "x": 585, "y": 1560, "scale": 1.02, "facing": -1, "color": "gray", "actions": [[0, 3.3, "struggle_water"]] }
+      ],
+      "bubbles": [
+        { "start": 0.4, "end": 3.0, "x": 620, "y": 1175, "text": "STOP!!", "color": "red", "border_color": "red" }
+      ],
+      "overlays": [
+        { "start": 0.05, "end": 3.3, "style": "hook_slam", "text": "BETRAYAL... OR NOT?", "color": "red", "y": 300, "size": 76 }
+      ]
+    },
+    {
+      "duration": 4.8,
+      "bg_style": "abyss",
+      "transition_in": "flash_white",
+      "camera": { "x": [[0, 540]], "y": [[0, 1020]], "zoom": [[0, 1.04], [4.8, 1.08]] },
+      "sfx": [
+        { "time": 1.0, "kind": "splash", "amp": 0.55 },
+        { "time": 2.4, "kind": "unlock", "amp": 0.4 }
+      ],
+      "elements": [
+        { "type": "chamber", "left_x": 140, "right_x": 940, "floor_y": 1560, "ceil_y": 460 },
+        { "type": "water_level", "left_x": 140, "right_x": 940, "bottom_y": 1570, "y_keyframes": [[0, 1540], [4.8, 1460]] }
+      ],
+      "actors": [
+        { "x": 360, "y": 1560, "scale": 1.0, "facing": 1, "color": "pure_white", "accessory": "key", "actions": [[0, 4.8, "stand_tall"]] },
+        { "x": 710, "y": 1560, "scale": 1.0, "facing": -1, "color": "gray", "actions": [[0, 4.8, "idle"]] }
+      ],
+      "overlays": [
+        { "start": 0.1, "end": 2.4, "style": "alert_banner", "text": "60 SECONDS EARLIER", "color": "white", "y": 240, "size": 50, "w": 680, "h": 88 },
+        { "start": 2.5, "end": 4.7, "style": "hook_slam", "text": "1 LOCKED HATCH. 1 KEY.", "color": "gold", "y": 280, "size": 62 }
+      ]
+    },
+    {
+      "duration": 5.4,
+      "bg_style": "alert_red",
+      "transition_in": "whip_zoom",
+      "camera": { "x": [[0, 560]], "y": [[0, 1180]], "zoom": [[0, 1.12], [5.4, 1.20]] },
+      "shakes": [[1.4, 24, 0.4]],
+      "sfx": [
+        { "time": 1.4, "kind": "cage_lock", "amp": 0.95 },
+        { "time": 1.8, "kind": "pop", "amp": 0.65 },
+        { "time": 3.0, "kind": "alarm", "amp": 0.7 }
+      ],
+      "elements": [
+        { "type": "chamber", "left_x": 140, "right_x": 940, "floor_y": 1560, "ceil_y": 460 },
+        { "type": "ankle_trap", "x": 680, "y": 1560, "open_keyframes": [[0, 0.0], [5.4, 0.0]] },
+        { "type": "water_level", "left_x": 140, "right_x": 940, "bottom_y": 1570, "y_keyframes": [[0, 1460], [5.4, 1340]] }
+      ],
+      "actors": [
+        { "x_keyframes": [[0, 320], [3.4, 480], [5.4, 520]], "y": 1560, "scale": 1.0, "facing": 1, "color": "pure_white", "accessory": "key", "actions": [[0, 3.4, "run"], [3.4, 5.4, "idle"]] },
+        { "x": 680, "y": 1560, "scale": 1.0, "facing": -1, "color": "gray", "red_ratio": 0.6, "actions": [[0, 1.4, "walk"], [1.4, 5.4, "kneel_pain"]] }
+      ],
+      "bubbles": [
+        { "start": 1.7, "end": 4.9, "x": 680, "y": 1270, "text": "MY LEG IS STUCK!", "color": "red", "border_color": "red" }
+      ]
+    },
+    {
+      "duration": 5.4,
+      "bg_style": "alert_red",
+      "transition_in": "hard_cut",
+      "camera": { "x": [[0, 540]], "y": [[0, 1140]], "zoom": [[0, 1.15], [5.4, 1.24]] },
+      "shakes": [[2.0, 22, 0.45]],
+      "sfx": [
+        { "time": 1.9, "kind": "splash", "amp": 0.9 },
+        { "time": 2.1, "kind": "boom", "amp": 0.85 }
+      ],
+      "elements": [
+        { "type": "chamber", "left_x": 140, "right_x": 940, "floor_y": 1560, "ceil_y": 460 },
+        { "type": "ankle_trap", "x": 650, "y": 1560 },
+        { "type": "water_level", "left_x": 140, "right_x": 940, "bottom_y": 1570, "y_keyframes": [[0, 1340], [5.4, 1180]] }
+      ],
+      "actors": [
+        { "x_keyframes": [[0, 440], [2.0, 520], [5.4, 520]], "y": 1560, "scale": 1.04, "facing": 1, "color": "pure_white", "actions": [[0, 1.8, "walk"], [1.8, 5.4, "push_down"]] },
+        { "x": 650, "y": 1560, "scale": 1.02, "facing": -1, "color": "gray", "actions": [[0, 1.8, "kneel_pain"], [1.8, 5.4, "struggle_water"]] }
+      ],
+      "bubbles": [
+        { "start": 2.1, "end": 5.1, "x": 670, "y": 1220, "text": "NO!! WAIT!!", "color": "red", "border_color": "red" }
+      ],
+      "overlays": [
+        { "start": 0.3, "end": 4.9, "style": "flash_stamp", "text": "ONLY ONE ESCAPES.", "color": "red", "y": 310, "size": 68 }
+      ]
+    },
+    {
+      "duration": 5.8,
+      "bg_style": "underwater",
+      "transition_in": "whip_zoom",
+      "camera": { "x": [[0, 560]], "y": [[0, 1340]], "zoom": [[0, 1.24], [5.8, 1.32]] },
+      "shakes": [[3.6, 26, 0.4]],
+      "bursts": [
+        { "time": 3.6, "x": 650, "y": 1540, "count": 22, "rgb": [120, 225, 255], "max_r": 210 }
+      ],
+      "sfx": [
+        { "time": 0.4, "kind": "heartbeat", "amp": 0.95 },
+        { "time": 2.0, "kind": "heartbeat", "amp": 0.95 },
+        { "time": 3.6, "kind": "unlock", "amp": 1.0 }
+      ],
+      "elements": [
+        { "type": "chamber", "left_x": 140, "right_x": 940, "floor_y": 1560, "ceil_y": 460 },
+        { "type": "ankle_trap", "x": 650, "y": 1560, "open_keyframes": [[0, 0.0], [3.5, 0.0], [3.9, 1.0]] }
+      ],
+      "actors": [
+        { "x": 510, "y": 1560, "scale": 1.05, "facing": 1, "color": "pure_white", "actions": [[0, 5.8, "pry_lock"]] },
+        { "x": 680, "y": 1560, "scale": 1.02, "facing": -1, "color": "gray", "actions": [[0, 3.6, "kneel_pain"], [3.6, 5.8, "idle"]] }
+      ],
+      "bubbles": [
+        { "start": 3.8, "end": 5.6, "x": 500, "y": 1270, "text": "GOT IT!!", "color": "cyan", "border_color": "cyan" }
+      ],
+      "overlays": [
+        { "start": 0.2, "end": 3.5, "style": "cold_ending", "text": "THE TRUTH UNDERWATER", "color": "cyan", "y": 310, "size": 58 }
+      ]
+    },
+    {
+      "duration": 5.6,
+      "bg_style": "underwater",
+      "transition_in": "hard_cut",
+      "camera": { "x": [[0, 540]], "y": [[0, 1280]], "zoom": [[0, 1.28], [5.6, 1.24]] },
+      "sfx": [
+        { "time": 1.0, "kind": "cash", "amp": 0.7 },
+        { "time": 1.6, "kind": "pop", "amp": 0.65 },
+        { "time": 3.4, "kind": "pop", "amp": 0.65 }
+      ],
+      "elements": [
+        { "type": "chamber", "left_x": 140, "right_x": 940, "floor_y": 1560, "ceil_y": 460 }
+      ],
+      "actors": [
+        { "x": 420, "y": 1560, "scale": 1.06, "facing": 1, "color": "pure_white", "accessory_spans": [[0, 1.8, "key"]], "actions": [[0, 5.6, "hand_over"]] },
+        { "x": 670, "y": 1560, "scale": 1.04, "facing": -1, "color": "white", "accessory_spans": [[1.8, 5.6, "key"]], "actions": [[0, 1.8, "idle"], [1.8, 5.6, "stand_tall"]] }
+      ],
+      "bubbles": [
+        { "start": 1.5, "end": 3.5, "x": 680, "y": 1240, "text": "NO, YOU GO!", "color": "white", "border_color": "white" },
+        { "start": 3.3, "end": 5.4, "x": 400, "y": 1240, "text": "GO. LIVE.", "color": "gold", "border_color": "gold" }
+      ],
+      "overlays": []
+    },
+    {
+      "duration": 5.6,
+      "bg_style": "alert_red",
+      "transition_in": "whip_zoom",
+      "camera": { "x": [[0, 540]], "y": [[0, 1020], [5.6, 760]], "zoom": [[0, 1.08], [5.6, 1.15]] },
+      "shakes": [[1.5, 22, 0.4], [4.2, 28, 0.45]],
+      "sfx": [
+        { "time": 1.5, "kind": "splash", "amp": 0.9 },
+        { "time": 4.1, "kind": "unlock", "amp": 1.0 }
+      ],
+      "elements": [
+        { "type": "chamber", "left_x": 140, "right_x": 940, "floor_y": 1560, "ceil_y": 460, "hatch_keyframes": [[0, 0.0], [4.0, 0.0], [4.6, 1.0]] },
+        { "type": "water_level", "left_x": 140, "right_x": 940, "bottom_y": 1570, "y_keyframes": [[0, 1020], [5.6, 820]] }
+      ],
+      "actors": [
+        { "x": 540, "y": 1560, "scale": 1.04, "facing": 1, "color": "pure_white", "extra": { "push_dir": "up" }, "actions": [[0, 5.6, "push_down"]] },
+        { "x": 540, "y_keyframes": [[0, 1280], [2.4, 960], [5.6, 560]], "scale": 1.02, "facing": 1, "color": "white", "accessory": "key", "actions": [[0, 5.6, "reach_up"]] }
+      ],
+      "overlays": []
+    },
+    {
+      "duration": 5.8,
+      "bg_style": "spotlight",
+      "transition_in": "flash_white",
+      "camera": { "x": [[0, 540]], "y": [[0, 740], [5.8, 880]], "zoom": [[0, 1.12], [5.8, 1.04]] },
+      "shakes": [[0.0, 16, 0.3]],
+      "sfx": [
+        { "time": 0.1, "kind": "vine_boom", "amp": 0.85 }
+      ],
+      "elements": [
+        { "type": "chamber", "left_x": 140, "right_x": 940, "floor_y": 1560, "ceil_y": 460, "hatch_keyframes": [[0, 1.0], [5.8, 1.0]] },
+        { "type": "water_level", "left_x": 140, "right_x": 940, "bottom_y": 1570, "y_keyframes": [[0, 760], [5.8, 520]] }
+      ],
+      "actors": [
+        { "x": 540, "y": 460, "scale": 1.06, "facing": 1, "color": "white", "accessory": "key", "actions": [[0, 2.2, "kneel_pain"], [2.2, 5.8, "look_down"]] },
+        { "x": 540, "y_keyframes": [[0, 1460], [5.8, 1560]], "scale": 0.96, "facing": 1, "color": "pure_white", "alpha_keyframes": [[0, 210], [5.8, 70]], "actions": [[0, 5.8, "reach_up"]] }
+      ],
+      "overlays": []
+    },
+    {
+      "duration": 6.0,
+      "bg_style": "spotlight",
+      "transition_in": "hard_cut",
+      "camera": { "x": [[0, 540]], "y": [[0, 860]], "zoom": [[0, 1.04], [6.0, 1.0]] },
+      "sfx": [],
+      "elements": [
+        { "type": "chamber", "left_x": 140, "right_x": 940, "floor_y": 1560, "ceil_y": 460, "hatch_keyframes": [[0, 1.0], [6.0, 1.0]] },
+        { "type": "water_level", "left_x": 140, "right_x": 940, "bottom_y": 1570, "y_keyframes": [[0, 520], [6.0, 480]] }
+      ],
+      "actors": [
+        { "x": 540, "y": 460, "scale": 1.08, "facing": 1, "color": "white", "glow_color": "gold", "accessory": "key", "actions": [[0, 6.0, "look_down"]] }
+      ],
+      "overlays": [
+        { "start": 0.4, "end": 6.0, "style": "cold_ending", "text": "NOT EVERY PUSH\nIS A BETRAYAL.", "color": "gold", "y": 980, "size": 72 }
+      ]
+    }
+  ]
+}

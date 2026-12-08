@@ -1,0 +1,98 @@
+{
+  "stage": "versus_lanes",
+  "title": "365 Days Punching The Iron Wall",
+  "output_name": "ep01_versus_iron_wall",
+  "duration": 45.0,
+  "ground_y": 1460.0,
+  "audio": {
+    "bgm": "synth",
+    "bgm_volume": 0.34,
+    "drop_time": 11.4,
+    "bpm": 114.0
+  },
+  "phases": [
+    {"start": 0.0,  "end": 10.5, "title": "DAY 1",   "weather": "dust",       "cut_duration": 0.0},
+    {"start": 10.5, "end": 21.0, "title": "DAY 30",  "weather": "rain",       "cut_duration": 0.9},
+    {"start": 21.0, "end": 31.5, "title": "DAY 100", "weather": "heavy_rain", "cut_duration": 0.9},
+    {"start": 31.5, "end": 45.0, "title": "DAY 365", "weather": "blizzard",   "cut_duration": 0.9}
+  ],
+  "final_title_override": [
+    [41.3, "WHICH ONE ARE YOU?"]
+  ],
+  "lanes": [
+    {
+      "label": "MOTIVATION",
+      "label_color": "white",
+      "prop": "iron_wall",
+      "counter_keyframes": [[0.0, 0], [4.5, 8], [45.0, 8]],
+      "actions": [
+        [0.0, 4.75, "punch", 0.56],
+        [4.75, 6.4, "brace_wall"],
+        [6.4, 11.4, "sit_quit"],
+        [11.4, 21.0, "lie_down"]
+      ],
+      "gray_from": 4.8,
+      "hide_from": 21.0
+    },
+    {
+      "label": "DISCIPLINE",
+      "label_color": "white",
+      "prop": "iron_wall",
+      "counter_keyframes": [
+        [0.0, 0], [10.5, 36], [11.4, 36],
+        [21.0, 2400], [21.9, 2400],
+        [31.5, 9100], [32.4, 9100],
+        [36.5, 18250], [45.0, 18250]
+      ],
+      "damage_keyframes": [[0.0, 0.0], [5.0, 0.22], [11.4, 0.50], [21.9, 0.85], [36.5, 1.0]],
+      "actions": [
+        [0.0, 36.5, "punch", 0.46],
+        [36.5, 45.0, "stand_tall"]
+      ],
+      "gold_beam_from": 36.5
+    },
+    {
+      "label": "OBSESSION",
+      "label_color": "red",
+      "prop": "iron_wall",
+      "counter_keyframes": [
+        [0.0, 0], [10.5, 64], [11.4, 64],
+        [21.0, 6850], [21.9, 6850],
+        [31.5, 31400], [32.4, 31400],
+        [40.2, 73940], [45.0, 73940]
+      ],
+      "damage_keyframes": [[0.0, 0.0], [4.0, 0.25], [11.4, 0.55], [21.9, 0.90]],
+      "actions": [
+        [0.0, 10.5, "punch", 0.36],
+        [10.5, 21.0, "punch", 0.28],
+        [21.0, 31.5, "punch", 0.22],
+        [31.5, 40.2, "punch", 0.19],
+        [40.2, 45.0, "stand_tall"]
+      ],
+      "red_from": 11.4,
+      "broken_arm_from": 36.8,
+      "broken_wall_from": 40.2
+    }
+  ],
+  "shakes": [
+    [22.4, 31.4, 4.5],
+    [36.8, 37.3, 13.0],
+    [40.2, 40.9, 15.0]
+  ],
+  "burst_events": [
+    {"time": 36.8, "lane": 2, "dx": 16, "dy": 165, "count": 46, "rgb": [255, 62, 40]},
+    {"time": 40.2, "lane": 2, "dx": 78, "dy": 165, "count": 56, "rgb": [255, 72, 42]}
+  ],
+  "extra_sfx": [
+    {"time": 36.5, "kind": "boom", "amp": 0.6},
+    {"time": 36.8, "kind": "crack", "amp": 0.95},
+    {"time": 40.2, "kind": "shatter", "amp": 1.1}
+  ],
+  "subtitles": [
+    {"start": 3.8, "end": 8.2, "text": "\"IT IS TOO HARD.\"", "color": "white"},
+    {"start": 14.0, "end": 18.8, "text": "\"SHOW UP EVERY DAY.\"", "color": "white"},
+    {"start": 24.5, "end": 29.2, "text": "\"NOBODY IS WATCHING.\"", "color": "white"},
+    {"start": 36.8, "end": 41.0, "text": "\"EVEN WHEN IT BREAKS YOU.\"", "color": "red"},
+    {"start": 41.5, "end": 45.0, "text": "DISCIPLINE OR OBSESSION", "color": "gold", "bold": true}
+  ]
+}

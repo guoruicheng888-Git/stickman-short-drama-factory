@@ -1,0 +1,235 @@
+{
+  "stage": "director",
+  "output_name": "v2_ep01_100_dollar_test",
+  "title": "THE $100 TEST",
+  "pace": 1.15,
+  "handheld": 0.42,
+  "beat_zoom": 0.028,
+  "audio": {
+    "bgm": "synth",
+    "style": "satire",
+    "bpm": 124.0,
+    "drop_time": 16.2,
+    "bgm_volume": 0.38
+  },
+  "shots": [
+    {
+      "duration": 3.5,
+      "bg_style": "spotlight",
+      "transition_in": "zoom_out_hit",
+      "camera": { "x": [[0, 540], [3.5, 540]], "y": [[0, 960]], "zoom": [[0, 1.06], [1.2, 1.12], [1.4, 1.24]] },
+      "shakes": [[1.25, 22, 0.45]],
+      "sfx": [
+        { "time": 0.2, "kind": "pop", "amp": 0.6 },
+        { "time": 1.25, "kind": "vine_boom", "amp": 1.0 }
+      ],
+      "elements": [
+        { "type": "ground", "y": 1410 }
+      ],
+      "actors": [
+        {
+          "x": 540, "y": 1410, "scale": 1.08, "facing": 1,
+          "color_spans": [[0, 1.25, "white"], [1.25, 3.5, "red"]],
+          "actions": [[0, 1.25, "cheer"], [1.25, 3.5, "kneel_pain"]],
+          "badge_spans": [[1.25, 3.5, "$0", "red"]]
+        },
+        { "x": 230, "y": 1410, "scale": 0.96, "facing": 1, "accessory": "tie", "actions": [[0, 1.25, "cheer"], [1.25, 3.5, "idle"]] },
+        { "x": 385, "y": 1410, "scale": 0.98, "facing": 1, "accessory": "tie", "actions": [[0, 1.25, "cheer"], [1.25, 3.5, "idle"]] },
+        { "x": 700, "y": 1410, "scale": 0.98, "facing": -1, "accessory": "tie", "actions": [[0, 1.25, "cheer"], [1.25, 3.5, "idle"]] },
+        { "x": 850, "y": 1410, "scale": 0.96, "facing": -1, "accessory": "tie", "actions": [[0, 1.25, "cheer"], [1.25, 3.5, "idle"]] }
+      ],
+      "bubbles": [
+        { "start": 0.1, "end": 1.2, "x": 360, "y": 1110, "text": "BRO FOR LIFE!", "color": "white", "border_color": "white" },
+        { "start": 0.2, "end": 1.2, "x": 740, "y": 1110, "text": "ALWAYS HERE!", "color": "white", "border_color": "white" }
+      ],
+      "overlays": [
+        { "start": 1.25, "end": 3.5, "style": "hook_slam", "text": "WATCH WHO STAYS.", "color": "red", "y": 290, "size": 84 }
+      ]
+    },
+    {
+      "duration": 3.4,
+      "bg_style": "dark_night",
+      "transition_in": "whip_zoom",
+      "camera": { "x": [[0, 540]], "y": [[0, 960]], "zoom": [[0, 1.12], [3.4, 1.18]] },
+      "shakes": [[1.2, 10, 0.25]],
+      "sfx": [
+        { "time": 0.8, "kind": "pop", "amp": 0.6 },
+        { "time": 1.7, "kind": "pop", "amp": 0.6 }
+      ],
+      "elements": [
+        { "type": "ground", "y": 1410 },
+        { "type": "streetlamps", "y": 1410, "xs": [220, 860] }
+      ],
+      "actors": [
+        { "x": 270, "y": 1410, "scale": 1.0, "facing": 1, "red_ratio": 0.4, "actions": [[0, 3.4, "hand_over"]], "badge": "$0", "badge_color": "red" },
+        { "x_keyframes": [[0, 560], [1.1, 560], [3.4, 880]], "y": 1410, "scale": 0.98, "facing_spans": [[0, 1.1, -1], [1.1, 3.4, 1]], "color_spans": [[0, 1.1, "white"], [1.1, 3.4, "gray"]], "accessory": "tie", "actions": [[0, 1.1, "idle"], [1.1, 3.4, "turn_away"]] },
+        { "x_keyframes": [[0, 740], [1.6, 740], [3.4, 1040]], "y": 1410, "scale": 0.96, "facing_spans": [[0, 1.6, -1], [1.6, 3.4, 1]], "color_spans": [[0, 1.6, "white"], [1.6, 3.4, "gray"]], "accessory": "tie", "actions": [[0, 1.6, "idle"], [1.6, 3.4, "turn_away"]] }
+      ],
+      "bubbles": [
+        { "start": 0.7, "end": 2.4, "x": 560, "y": 1120, "text": "SO BUSY.", "color": "red", "border_color": "red" },
+        { "start": 1.5, "end": 3.3, "x": 760, "y": 1120, "text": "WRONG TIME.", "color": "red", "border_color": "red" }
+      ],
+      "overlays": [
+        { "start": 0.1, "end": 3.3, "style": "alert_banner", "text": "4 FAKE FRIENDS", "color": "white", "y": 240, "size": 52, "w": 620, "h": 88 }
+      ]
+    },
+    {
+      "duration": 3.3,
+      "bg_style": "dark_night",
+      "transition_in": "hard_cut",
+      "camera": { "x": [[0, 540]], "y": [[0, 960]], "zoom": [[0, 1.16], [3.3, 1.22]] },
+      "shakes": [[1.4, 11, 0.25]],
+      "sfx": [
+        { "time": 0.7, "kind": "pop", "amp": 0.6 },
+        { "time": 1.5, "kind": "pop", "amp": 0.6 }
+      ],
+      "elements": [
+        { "type": "ground", "y": 1410 }
+      ],
+      "actors": [
+        { "x": 270, "y": 1410, "scale": 1.0, "facing": 1, "red_ratio": 0.5, "actions": [[0, 3.3, "reach_up"]], "badge": "$0", "badge_color": "red" },
+        { "x_keyframes": [[0, 560], [1.0, 560], [3.3, 920]], "y": 1410, "scale": 0.98, "facing_spans": [[0, 1.0, -1], [1.0, 3.3, 1]], "color_spans": [[0, 1.0, "white"], [1.0, 3.3, "gray"]], "accessory": "tie", "actions": [[0, 1.0, "point_mock"], [1.0, 3.3, "turn_away"]] },
+        { "x_keyframes": [[0, 760], [1.5, 760], [3.3, 1080]], "y": 1410, "scale": 0.96, "facing_spans": [[0, 1.5, -1], [1.5, 3.3, 1]], "color_spans": [[0, 1.5, "white"], [1.5, 3.3, "gray"]], "accessory": "tie", "actions": [[0, 1.5, "idle"], [1.5, 3.3, "turn_away"]] }
+      ],
+      "bubbles": [
+        { "start": 0.6, "end": 2.3, "x": 580, "y": 1120, "text": "NO CASH.", "color": "red", "border_color": "red" },
+        { "start": 1.4, "end": 3.2, "x": 790, "y": 1120, "text": "SEEN.", "color": "gray", "border_color": "gray" }
+      ],
+      "overlays": []
+    },
+    {
+      "duration": 4.8,
+      "bg_style": "dark_night",
+      "weather": "rain",
+      "transition_in": "hard_cut",
+      "camera": { "x": [[0, 540]], "y": [[0, 960]], "zoom": [[0, 1.08], [4.8, 1.18]] },
+      "sfx": [
+        { "time": 1.6, "kind": "cash", "amp": 0.85 },
+        { "time": 2.0, "kind": "pop", "amp": 0.6 }
+      ],
+      "elements": [
+        { "type": "ground", "y": 1410 },
+        { "type": "streetlamps", "y": 1410, "xs": [340] }
+      ],
+      "actors": [
+        { "x": 380, "y": 1410, "scale": 1.0, "facing": 1, "red_ratio": 0.45, "actions": [[0, 3.0, "kneel_pain"], [3.0, 4.8, "reach_up"]] },
+        { "x_keyframes": [[0, 920], [1.8, 560], [4.8, 560]], "y": 1410, "scale": 0.98, "facing": -1, "color": "gray", "accessory_spans": [[1.6, 4.8, "bill"]], "actions": [[0, 1.8, "walk"], [1.8, 4.8, "hand_over"]] }
+      ],
+      "bubbles": [
+        { "start": 2.0, "end": 4.6, "x": 640, "y": 1120, "text": "TAKE MY $100.", "color": "green_money", "border_color": "green_money" }
+      ],
+      "overlays": [
+        { "start": 0.2, "end": 2.2, "style": "cold_ending", "text": "THE QUIET STRANGER", "color": "gray", "y": 270, "size": 52 }
+      ]
+    },
+    {
+      "duration": 3.0,
+      "bg_style": "spotlight",
+      "transition_in": "flash_white",
+      "camera": { "x": [[0, 540]], "y": [[0, 960]], "zoom": [[0, 1.18], [3.0, 1.08]] },
+      "shakes": [[0.0, 18, 0.35]],
+      "sfx": [
+        { "time": 0.0, "kind": "vine_boom", "amp": 1.0 }
+      ],
+      "elements": [
+        { "type": "ground", "y": 1410 }
+      ],
+      "actors": [
+        { "x": 540, "y": 1410, "scale": 1.12, "facing": 1, "color": "pure_white", "glow_color": "gold", "accessory": "crown", "badge": "$100,000", "badge_color": "gold", "actions": [[0, 3.0, "stand_tall"]] }
+      ],
+      "overlays": [
+        { "start": 0.1, "end": 2.9, "style": "hook_slam", "text": "6 MONTHS LATER", "color": "gold", "y": 280, "size": 86 }
+      ]
+    },
+    {
+      "duration": 4.8,
+      "bg_style": "abyss",
+      "transition_in": "whip_zoom",
+      "camera": { "x": [[0, 500], [4.8, 560]], "y": [[0, 960]], "zoom": [[0, 1.05], [4.8, 1.12]] },
+      "shakes": [[2.2, 12, 0.3]],
+      "sfx": [
+        { "time": 0.6, "kind": "footstep", "amp": 0.8 },
+        { "time": 1.4, "kind": "pop", "amp": 0.6 }
+      ],
+      "elements": [
+        { "type": "cliff", "y": 1350, "edge_x": 650, "abyss_side": "right" }
+      ],
+      "actors": [
+        { "x": 450, "y": 1350, "scale": 1.05, "facing": -1, "color": "pure_white", "accessory": "crown", "badge": "$100,000", "badge_color": "gold", "actions": [[0, 4.8, "stand_tall"]] },
+        { "x_keyframes": [[0, -60], [2.4, 210], [4.8, 260]], "y": 1350, "scale": 0.94, "facing": 1, "color": "gray", "accessory": "tie", "actions": [[0, 2.4, "run"], [2.4, 4.8, "cheer"]] },
+        { "x_keyframes": [[0, -160], [2.7, 110], [4.8, 150]], "y": 1350, "scale": 0.92, "facing": 1, "color": "gray", "accessory": "tie", "actions": [[0, 2.7, "run"], [2.7, 4.8, "cheer"]] }
+      ],
+      "bubbles": [
+        { "start": 1.4, "end": 3.5, "x": 220, "y": 1060, "text": "MY BRO!!", "color": "white", "border_color": "white" },
+        { "start": 2.6, "end": 4.7, "x": 240, "y": 980, "text": "MISSED YOU!", "color": "white", "border_color": "white" }
+      ]
+    },
+    {
+      "duration": 5.2,
+      "bg_style": "alert_red",
+      "transition_in": "flash_red",
+      "camera": { "x": [[0, 560]], "y": [[0, 980]], "zoom": [[0, 1.15], [1.4, 1.06]] },
+      "shakes": [[0.9, 34, 0.55], [2.1, 20, 0.35]],
+      "bursts": [
+        { "time": 0.95, "x": 520, "y": 1240, "count": 26, "rgb": [255, 68, 52], "max_r": 250 }
+      ],
+      "sfx": [
+        { "time": 0.9, "kind": "kick", "amp": 1.0 },
+        { "time": 0.95, "kind": "vine_boom", "amp": 1.0 },
+        { "time": 2.1, "kind": "boom", "amp": 0.7 }
+      ],
+      "elements": [
+        { "type": "cliff", "y": 1350, "edge_x": 630, "abyss_side": "right" }
+      ],
+      "actors": [
+        { "x": 300, "y": 1350, "scale": 1.08, "facing": 1, "color": "pure_white", "accessory": "crown", "actions": [[0, 0.6, "stand_tall"], [0.6, 2.0, "kick"], [2.0, 5.2, "look_down"]] },
+        { "x_keyframes": [[0, 440], [0.9, 440], [3.6, 980]], "y_keyframes": [[0, 1350], [0.9, 1350], [2.0, 1220], [3.8, 2100]], "spin_keyframes": [[0.9, 0], [3.8, 540]], "scale": 0.95, "facing": -1, "color": "red", "accessory": "tie", "actions": [[0, 0.9, "cheer"], [0.9, 5.2, "fly_back"]] },
+        { "x_keyframes": [[0, 520], [1.0, 520], [3.8, 1080]], "y_keyframes": [[0, 1350], [1.0, 1350], [2.2, 1260], [4.0, 2150]], "spin_keyframes": [[1.0, 0], [4.0, 620]], "scale": 0.93, "facing": -1, "color": "gray", "accessory": "tie", "actions": [[0, 1.0, "idle"], [1.0, 5.2, "fly_back"]] }
+      ],
+      "overlays": [
+        { "start": 1.0, "end": 4.8, "style": "flash_stamp", "text": "TOO LATE.", "color": "red", "y": 330, "size": 84 }
+      ]
+    },
+    {
+      "duration": 5.5,
+      "bg_style": "spotlight",
+      "transition_in": "flash_white",
+      "camera": { "x": [[0, 540]], "y": [[0, 960]], "zoom": [[0, 1.10], [5.5, 1.04]] },
+      "sfx": [
+        { "time": 1.2, "kind": "cash", "amp": 0.9 },
+        { "time": 2.4, "kind": "pop", "amp": 0.6 }
+      ],
+      "elements": [
+        { "type": "ground", "y": 1410 },
+        { "type": "cash_pile", "x": 540, "y": 1410, "count_keyframes": [[0, 4], [2.5, 28]] }
+      ],
+      "actors": [
+        { "x": 380, "y": 1410, "scale": 1.06, "facing": 1, "color": "pure_white", "accessory": "crown", "actions": [[0, 5.5, "hand_over"]] },
+        { "x": 690, "y": 1410, "scale": 1.02, "facing": -1, "color": "white", "glow_color": "gold", "accessory_spans": [[1.2, 5.5, "bill"]], "badge_spans": [[1.2, 5.5, "$50,000", "green_money"]], "actions": [[0, 1.8, "idle"], [1.8, 5.5, "stand_tall"]] }
+      ],
+      "bubbles": [
+        { "start": 0.5, "end": 3.5, "x": 360, "y": 1090, "text": "YOU SAVED ME.", "color": "gold", "border_color": "gold" }
+      ],
+      "overlays": []
+    },
+    {
+      "duration": 5.6,
+      "bg_style": "dark_night",
+      "weather": "dust",
+      "transition_in": "hard_cut",
+      "camera": { "x": [[0, 540]], "y": [[0, 940]], "zoom": [[0, 1.06], [5.6, 1.02]] },
+      "sfx": [],
+      "elements": [
+        { "type": "ground", "y": 1430 },
+        { "type": "goal_sign", "x": 790, "y": 1430, "text": "REAL" }
+      ],
+      "actors": [
+        { "x": 410, "y": 1430, "scale": 1.04, "facing": 1, "color": "pure_white", "accessory": "crown", "actions": [[0, 5.6, "stand_tall"]] },
+        { "x": 580, "y": 1430, "scale": 1.02, "facing": 1, "color": "white", "glow_color": "gold", "actions": [[0, 5.6, "stand_tall"]] }
+      ],
+      "overlays": [
+        { "start": 0.4, "end": 5.6, "style": "cold_ending", "text": "POVERTY REVEALS\nWHO IS REAL.", "color": "gold", "y": 420, "size": 70 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "stage": "split_compare",
+  "title": "Two Doors on Day 1",
+  "output_name": "ep02_split_two_doors",
+  "duration": 42.0,
+  "audio": {
+    "bgm": "synth",
+    "bgm_volume": 0.36,
+    "drop_time": 12.0,
+    "bpm": 110.0
+  },
+  "phases": [
+    {"start": 0.0,  "end": 11.0, "title": "DAY 1",   "weather": "dust"},
+    {"start": 11.0, "end": 23.0, "title": "DAY 30",  "weather": "rain"},
+    {"start": 23.0, "end": 34.0, "title": "DAY 180", "weather": "heavy_rain"},
+    {"start": 34.0, "end": 42.0, "title": "DAY 365", "weather": "blizzard"}
+  ],
+  "title_overrides": [
+    {"time": 37.5, "text": "CHOOSE YOUR HARD"}
+  ],
+  "panels": [
+    {
+      "label": "EASY PATH",
+      "label_color": "red",
+      "bg_tint": [14, 10, 13],
+      "scale": 0.90,
+      "facing": 1,
+      "x_keyframes": [[0.0, 180.0], [5.5, 650.0], [42.0, 650.0]],
+      "y_keyframes": [[0.0, 0.0], [42.0, 0.0]],
+      "actions": [
+        [0.0, 5.5, "run", 1.8],
+        [5.5, 11.0, "sit_quit"],
+        [11.0, 26.0, "lie_down"],
+        [26.0, 42.0, "kneel_pain"]
+      ],
+      "gray_from": 14.0,
+      "red_from": 26.0,
+      "props": [
+        {
+          "type": "closing_cage",
+          "x": 680.0,
+          "lock_keyframes": [[0.0, 0.0], [10.0, 0.0], [16.0, 0.55], [24.0, 1.0], [42.0, 1.0]]
+        }
+      ],
+      "progress_keyframes": [[0.0, 0.08], [6.0, 0.25], [15.0, 0.25], [42.0, 0.12]],
+      "weather_spans": [[0.0, 42.0, "dust"]],
+      "captions": [
+        {"start": 1.2, "end": 5.5,  "text": "\"THIS LOOKS EASY!\"", "color": "red"},
+        {"start": 7.5, "end": 13.5, "text": "\"JUST 5 MORE MINUTES.\"", "color": "white"},
+        {"start": 25.0, "end": 34.0, "text": "\"I AM TRAPPED.\"", "color": "red"},
+        {"start": 35.0, "end": 42.0, "text": "COMFORT BECOMES A CAGE", "color": "red"}
+      ]
+    },
+    {
+      "label": "HARD PATH",
+      "label_color": "gold",
+      "bg_tint": [9, 10, 15],
+      "streetlamp": true,
+      "scale": 0.90,
+      "facing": 1,
+      "x_keyframes": [[0.0, 160.0], [18.0, 470.0], [21.0, 520.0], [34.5, 810.0], [42.0, 810.0]],
+      "y_keyframes": [[0.0, 0.0], [20.5, 0.0], [34.5, 204.0], [42.0, 204.0]],
+      "actions": [
+        [0.0, 18.0, "push_heavy", 1.3],
+        [18.0, 20.5, "walk", 1.4],
+        [20.5, 34.5, "climb_stairs", 1.6],
+        [34.5, 42.0, "stand_tall", 1.0]
+      ],
+      "gold_from": 34.5,
+      "props": [
+        {"type": "boulder", "x": 270.0, "x_keyframes": [[0.0, 270.0], [18.0, 580.0], [42.0, 580.0]]},
+        {"type": "stairs", "x": 500.0, "steps": 6},
+        {"type": "goal_sign", "x": 920.0, "dy": 204.0, "text": "FREEDOM", "show_from": 24.0}
+      ],
+      "progress_keyframes": [[0.0, 0.05], [12.0, 0.32], [24.0, 0.65], [35.0, 1.0]],
+      "weather_spans": [
+        [0.0, 11.0, "dust"],
+        [11.0, 23.0, "rain"],
+        [23.0, 34.0, "heavy_rain"],
+        [34.0, 42.0, "blizzard"]
+      ],
+      "captions": [
+        {"start": 1.5, "end": 6.5,  "text": "\"TOO HEAVY... KEEP PUSHING.\"", "color": "white"},
+        {"start": 12.5, "end": 18.5, "text": "\"DO NOT STOP IN THE RAIN.\"", "color": "white"},
+        {"start": 24.5, "end": 32.0, "text": "\"ONE MORE STEP.\"", "color": "white"},
+        {"start": 35.0, "end": 42.0, "text": "DISCIPLINE BUILDS FREEDOM", "color": "gold"}
+      ]
+    }
+  ],
+  "bottom_texts": [
+    {"start": 36.5, "end": 42.0, "text": "EASY NOW OR FREE LATER", "color": "gold"}
+  ],
+  "sfx_events": [
+    {"time": 12.0, "kind": "boom", "amp": 0.75},
+    {"time": 16.0, "kind": "cage_lock", "amp": 0.90},
+    {"time": 24.0, "kind": "cage_lock", "amp": 1.05},
+    {"time": 34.5, "kind": "boom", "amp": 0.85}
+  ]
+}

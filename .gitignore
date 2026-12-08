@@ -16,3 +16,13 @@ __pycache__/
 Thumbs.db
 desktop.ini
 *.tmp
+
+# Skia 代码渲染工厂本地输出与大型媒体资产（不入库）
+code-studio/output/
+*.mp4
+*.wav
+*_preview_*.png
+code-studio/assets/bgm/*.mp3
+code-studio/assets/bgm/*.wav
+code-studio/assets/bgm/*.m4a
+code-studio/assets/bgm/*.ogg
