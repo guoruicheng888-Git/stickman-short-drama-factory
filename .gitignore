@@ -1,0 +1,18 @@
+# 严禁提交密钥与个人日志
+key.txt
+*.key
+.env
+.env.*
+*.log
+usage.log
+
+# Python 编译缓存
+__pycache__/
+*.py[cod]
+*$py.class
+
+# 系统与编辑器垃圾文件
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
