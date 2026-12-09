@@ -6,7 +6,8 @@
   "ground_y": 1460.0,
   "audio": {
     "bgm": "synth",
-    "bgm_volume": 0.34,
+    "style": "phonk",
+    "bgm_volume": 0.36,
     "drop_time": 11.4,
     "bpm": 114.0
   },
@@ -84,9 +85,10 @@
     {"time": 40.2, "lane": 2, "dx": 78, "dy": 165, "count": 56, "rgb": [255, 72, 42]}
   ],
   "extra_sfx": [
-    {"time": 36.5, "kind": "boom", "amp": 0.6},
-    {"time": 36.8, "kind": "crack", "amp": 0.95},
-    {"time": 40.2, "kind": "shatter", "amp": 1.1}
+    {"time": 35.0, "kind": "riser", "amp": 0.85},
+    {"time": 36.5, "kind": "braaam", "amp": 0.75},
+    {"time": 36.8, "kind": "impact_metal", "amp": 0.95},
+    {"time": 40.2, "kind": "glass_break", "amp": 1.05}
   ],
   "subtitles": [
     {"start": 3.8, "end": 8.2, "text": "\"IT IS TOO HARD.\"", "color": "white"},

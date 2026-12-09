@@ -27,7 +27,7 @@
 - `pace`: 全局倍速开关（推荐 `1.10`–`1.30`，无需后期拉剪映变速！实际总时长 = `sum(shot.duration) / pace`，必须在 `28.0–62.0` 秒内）
 - `handheld`: 手持呼吸微晃强度（推荐 `0.35`–`0.55`）
 - `beat_zoom`: 踩鼓点微缩放脉冲（推荐 `0.024`–`0.035`）
-- `audio`: `{"bgm": "synth"|"auto"|"none", "style": "phonk"|"satire"|"tension", "bpm": 120-132, "drop_time": 秒, "bgm_volume": 0.36}`
+- `audio`: `{"bgm": "synth"|"auto"|"none", "style": "<见下表8种风格>", "bpm": 84-136, "drop_time": 秒, "bgm_volume": 0.36, "seed": 777}`
 - `shots`: 至少 4 个镜头对象数组，每镜有效时长建议 `2.2–5.0s`（超过 `5.5s` 警告，`>7.0s` 报错）。
 
 ### 单个镜头 (`shot`) 核心结构
@@ -51,7 +51,7 @@
   - `badge`: 如 `"$0"`、`"$100K"`
 - `bubbles`: 极简短句气泡 `[{"start": 0.4, "end": 2.4, "x": 540, "y": 1100, "text": "TOO LATE.", "color": "red"}]`（单条 ≤28 字符）
 - `overlays`: 冲击大字 `[{"start": 0.0, "end": 3.0, "style": "hook_slam"|"alert_banner"|"flash_stamp"|"cold_ending", "text": "...", "color": "red"|"gold"|"white"|"cyan", "y": 280, "size": 76}]`
-- `sfx`: `[{"time": 1.2, "kind": "vine_boom"|"whoosh"|"pop"|"button_click"|"alarm"|"cash"|"kick"|"splash"|"heartbeat"|"unlock"|"punch"|"boom"|"crack"|"cage_lock"|"footstep", "amp": 0.9}]`
+- `sfx`: `[{"time": 1.2, "kind": "<见下表32种音效>", "amp": 0.9, "pan": 0.0}]`（支持微随机音高防重复；还可用 `--remux-audio` 在 1 秒内无损重混音轨）
 
 ---
 
@@ -64,7 +64,32 @@
 
 ---
 
-## 四、前 3 秒强制 Hook 与泛垂直防雷同选题铁律
+## 四、8 大立体声差异化 BGM & 32 种电影级 SFX 速查（严禁集集撞歌！）
+
+> **音频差异化铁律**：批量出 3 集时，**每集必须使用不同的 `audio.style`**，且每集搭配 **至少 4–8 种**贴合节点的电影级 SFX（善用铺垫蓄势 + 反转情绪音效）。已渲染 MP4 若只想换歌或调音效，无需重渲染画面，跑 `python code-studio/render.py <json> --remux-audio` **1 秒无损换音轨**！
+
+### 8 大内置 44.1kHz 立体声 BGM 风格 (`audio.style`)
+| 风格 (`style`) | 核心听感与配器 | 推荐 BPM | 最适配题材 |
+|---|---|---|---|
+| `phonk` | 808 Cowbell 金属主旋律 + 饱和 808 滑音 + 三连音 Hi-Hat | 114 | 硬核自律对决、坚持爆发 |
+| `satire` | 俏皮拨弦 Pizzicato + 反拍响指/木鱼 + Marimba 嘲讽点缀 | 124 | 社交打脸、黑色幽默、职场讽刺 |
+| `tension` | 乒乓秒表滴答 + 双脉冲心跳 + 高音冷钢琴 + 半音张力 | 128 | 悬疑对抗、限时博弈、心理拉扯 |
+| `sad_piano` | 大厅混响暗黑钢琴分解和弦 + 温暖大提琴长音 | 84 | 孤独压抑、边界觉醒、泪目反转 |
+| `cyber_glitch` | 16 分锯齿电子琶音 + 工业电子底鼓 + Acid Bass | 132 | 百人淘汰实验、机械操控、规则博弈 |
+| `epic_braam` | 好莱坞巨型低音铜管 Braaam + Taiko 战鼓 + 弦乐连弓 | 108 | 人生分叉抉择、高燃逆袭、破壁登顶 |
+| `dark_trap` | 冰冷音乐盒/铃铛旋律 + 长滑音 808 + 高速 Hi-Hat Roll | 136 | 高冷都市人性、背刺算计、暗黑复仇 |
+| `horror_drone` | 深渊水下共振 Drone + 金属滴水回声 + 微颤不协和弦 | 96 | 密室溺水、窒息倒计时、细思极恐反转 |
+
+### 32 种电影级分层 SFX (`sfx[].kind`)
+- **冲击重击**：`punch`（拳击闷响）、`kick`（飞踹甩腿）、`boom`（重低音坠落）、`slam`（巨块砸地）、`vine_boom`（短视频灵魂重低音）、`braaam`（好莱坞铜管齐奏爆破）、`impact_metal`（金属碰撞铁夹/铁壁）
+- **转场蓄势**：`whoosh`（左→右扫频切镜风声）、`riser`（1.8s 升调紧张铺垫，放在高潮前极炸）、`reverse_swell`（0.75s 反向吸气骤停蓄势）、`glitch`（电流数字故障闪烁）、`record_scratch`（唱片急刹！适合反转打脸瞬间）
+- **破坏危险**：`crack`（裂纹崩开）、`shatter`（碎裂）、`glass_break`（多片脆玻璃崩碎）、`alarm`（双音紧迫红警报）、`zap`（高压电击失真）、`tinnitus`（1.4s 晕眩高音耳鸣，适合被重创/沉水瞬间）
+- **博弈金钱交互**：`button_click`（机械大按钮按下）、`cash`（清脆双音钞票声）、`coin_shower`（密集金币/钞票雨）、`countdown`（倒计时滴一声）、`msg_ping`（手机消息弹出叮咚）、`shutter`（相机快门抓拍定格）、`ding`（金句/悟道/登顶提示音）
+- **剧情情绪环境**：`pop`（气泡弹出）、`heartbeat`（咚咚心跳）、`splash`（水花溅起）、`unlock`（清脆金属开锁）、`cage_lock`（铁笼锁死）、`blade_draw`（冷冽抽刀出鞘）、`church_bell`（2.4s 沉重审判大钟，适合残酷结局）、`footstep`（奔跑脚步）
+
+---
+
+## 五、前 3 秒强制 Hook 与泛垂直防雷同选题铁律
 
 1. **前 3 秒必须同时满足**：至少 1 个冲击大字/气泡 **+** 至少 1 个视觉强事件（震屏/闪切/强动作/`crowd_grid`/`water_level`/`big_button`）。绝不允许前 3 秒静态站桩或慢节奏铺垫！
 2. **泛垂直四大高爆款池（不要总写励志鸡汤，轮着发）**：

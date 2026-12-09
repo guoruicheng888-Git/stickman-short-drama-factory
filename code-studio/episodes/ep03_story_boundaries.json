@@ -7,9 +7,10 @@
   "lamp_xs": [280, 960, 1780],
   "audio": {
     "bgm": "synth",
-    "bgm_volume": 0.35,
+    "style": "sad_piano",
+    "bgm_volume": 0.38,
     "drop_time": 21.5,
-    "bpm": 112.0
+    "bpm": 84.0
   },
   "camera": {
     "x":    [[0.0, 460.0], [14.0, 560.0], [23.0, 660.0], [36.0, 1460.0], [44.0, 1520.0]],
@@ -104,9 +105,10 @@
     [21.5, 22.1, 11.0]
   ],
   "sfx_events": [
-    {"time": 13.5, "kind": "slam", "amp": 0.85},
-    {"time": 21.5, "kind": "boom", "amp": 1.05},
-    {"time": 21.5, "kind": "crack", "amp": 0.70},
-    {"time": 37.0, "kind": "boom", "amp": 0.75}
+    {"time": 13.5, "kind": "tinnitus", "amp": 0.80},
+    {"time": 20.5, "kind": "reverse_swell", "amp": 0.90},
+    {"time": 21.5, "kind": "braaam", "amp": 1.0},
+    {"time": 21.5, "kind": "glass_break", "amp": 0.75},
+    {"time": 37.0, "kind": "ding", "amp": 0.85}
   ]
 }

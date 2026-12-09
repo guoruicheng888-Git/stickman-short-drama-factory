@@ -10,6 +10,12 @@ import json
 import sys
 from pathlib import Path
 
+STUDIO_DIR = Path(__file__).resolve().parent
+if str(STUDIO_DIR) not in sys.path:
+    sys.path.insert(0, str(STUDIO_DIR))
+
+from engine.audio import VALID_BGM_STYLES, VALID_SFX_KINDS
+
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
@@ -56,11 +62,14 @@ def validate_json_file(path):
     if not data.get("title"):
         errs.append("缺少 title")
 
-    # 校验 audio 配置
+    # 校验 audio 配置与 BGM 风格
     audio = data.get("audio", {})
     bgm = audio.get("bgm", "synth")
     if bgm not in ("synth", "auto", "none") and not str(bgm).endswith((".mp3", ".wav", ".m4a", ".ogg")):
         warns.append(f"audio.bgm={bgm} 非内置模式或常见音频后缀")
+    style = audio.get("style", "phonk")
+    if style not in VALID_BGM_STYLES:
+        errs.append(f"audio.style 必须为 {VALID_BGM_STYLES} 之一，当前: {style}")
 
     if stage == "versus_lanes":
         lanes = data.get("lanes", [])
@@ -80,6 +89,9 @@ def validate_json_file(path):
             for seg in ln.get("actions", []):
                 if seg[2] not in VALID_ACTIONS:
                     errs.append(f"第 {li+1} 道存在未知动作原语: {seg[2]}")
+        for ev in data.get("extra_sfx", []):
+            if ev.get("kind", "punch") not in VALID_SFX_KINDS:
+                errs.append(f"extra_sfx 存在未知音效 kind: {ev.get('kind')}")
 
     elif stage == "split_compare":
         panels = data.get("panels", [])
@@ -91,6 +103,9 @@ def validate_json_file(path):
             for seg in pn.get("actions", []):
                 if seg[2] not in VALID_ACTIONS:
                     errs.append(f"分屏 {pi+1} 存在未知动作原语: {seg[2]}")
+        for ev in data.get("sfx_events", []):
+            if ev.get("kind", "punch") not in VALID_SFX_KINDS:
+                errs.append(f"sfx_events 存在未知音效 kind: {ev.get('kind')}")
 
     elif stage == "story_stage":
         actors = data.get("actors", [])
@@ -103,6 +118,9 @@ def validate_json_file(path):
         for wt in data.get("world_texts", []):
             if len(wt.get("text", "")) > 34:
                 warns.append(f"气泡文案偏长可能溢出: {wt.get('text')}")
+        for ev in data.get("sfx_events", []):
+            if ev.get("kind", "punch") not in VALID_SFX_KINDS:
+                errs.append(f"sfx_events 存在未知音效 kind: {ev.get('kind')}")
 
     elif stage == "director":
         pace = float(data.get("pace", 1.0))
@@ -110,6 +128,7 @@ def validate_json_file(path):
         cursor = 0.0
         hook_has_text = False
         hook_has_visual = False
+        sfx_kinds_used = set()
 
         for si, sh in enumerate(shots):
             raw_d = float(sh.get("duration", 0.0))
@@ -144,11 +163,20 @@ def validate_json_file(path):
                 if len(bb.get("text", "")) > 28:
                     warns.append(f"第 {si+1} 镜气泡文案偏长可能遮挡: {bb.get('text')}")
 
+            for ev in sh.get("sfx", []):
+                skind = ev.get("kind", "punch")
+                if skind not in VALID_SFX_KINDS:
+                    errs.append(f"第 {si+1} 镜存在未知音效 kind: {skind}")
+                else:
+                    sfx_kinds_used.add(skind)
+
         if shots:
             if not hook_has_text:
                 errs.append("前 3 秒强制 Hook 门禁未通过：前 3 秒必须出现冲击大字（overlays）或对话气泡（bubbles）")
             if not hook_has_visual:
                 errs.append("前 3 秒强制 Hook 门禁未通过：前 3 秒必须出现震屏/强动作/闪切/博弈或水位强视觉事件")
+            if len(sfx_kinds_used) < 3:
+                warns.append(f"全片不同 SFX 音效仅 {len(sfx_kinds_used)} 种，建议丰富搭配至少 3–6 种以增强差异化")
 
     return errs, warns
 

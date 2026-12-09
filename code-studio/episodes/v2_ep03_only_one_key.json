@@ -7,9 +7,9 @@
   "beat_zoom": 0.024,
   "audio": {
     "bgm": "synth",
-    "style": "tension",
-    "bpm": 128.0,
-    "drop_time": 26.0,
+    "style": "horror_drone",
+    "bpm": 96.0,
+    "drop_time": 24.5,
     "bgm_volume": 0.38
   },
   "shots": [
@@ -22,6 +22,7 @@
       "sfx": [
         { "time": 0.1, "kind": "alarm", "amp": 0.9 },
         { "time": 0.2, "kind": "vine_boom", "amp": 1.0 },
+        { "time": 0.35, "kind": "tinnitus", "amp": 0.75 },
         { "time": 1.2, "kind": "splash", "amp": 0.7 }
       ],
       "elements": [
@@ -68,7 +69,7 @@
       "camera": { "x": [[0, 560]], "y": [[0, 1180]], "zoom": [[0, 1.12], [5.4, 1.20]] },
       "shakes": [[1.4, 24, 0.4]],
       "sfx": [
-        { "time": 1.4, "kind": "cage_lock", "amp": 0.95 },
+        { "time": 1.4, "kind": "impact_metal", "amp": 0.95 },
         { "time": 1.8, "kind": "pop", "amp": 0.65 },
         { "time": 3.0, "kind": "alarm", "amp": 0.7 }
       ],
@@ -92,6 +93,7 @@
       "camera": { "x": [[0, 540]], "y": [[0, 1140]], "zoom": [[0, 1.15], [5.4, 1.24]] },
       "shakes": [[2.0, 22, 0.45]],
       "sfx": [
+        { "time": 0.4, "kind": "riser", "amp": 0.85 },
         { "time": 1.9, "kind": "splash", "amp": 0.9 },
         { "time": 2.1, "kind": "boom", "amp": 0.85 }
       ],
@@ -122,7 +124,7 @@
       ],
       "sfx": [
         { "time": 0.4, "kind": "heartbeat", "amp": 0.95 },
-        { "time": 2.0, "kind": "heartbeat", "amp": 0.95 },
+        { "time": 2.0, "kind": "reverse_swell", "amp": 0.85 },
         { "time": 3.6, "kind": "unlock", "amp": 1.0 }
       ],
       "elements": [
@@ -190,7 +192,7 @@
       "camera": { "x": [[0, 540]], "y": [[0, 740], [5.8, 880]], "zoom": [[0, 1.12], [5.8, 1.04]] },
       "shakes": [[0.0, 16, 0.3]],
       "sfx": [
-        { "time": 0.1, "kind": "vine_boom", "amp": 0.85 }
+        { "time": 0.1, "kind": "braaam", "amp": 0.9 }
       ],
       "elements": [
         { "type": "chamber", "left_x": 140, "right_x": 940, "floor_y": 1560, "ceil_y": 460, "hatch_keyframes": [[0, 1.0], [5.8, 1.0]] },
@@ -207,7 +209,9 @@
       "bg_style": "spotlight",
       "transition_in": "hard_cut",
       "camera": { "x": [[0, 540]], "y": [[0, 860]], "zoom": [[0, 1.04], [6.0, 1.0]] },
-      "sfx": [],
+      "sfx": [
+        { "time": 0.4, "kind": "church_bell", "amp": 0.85 }
+      ],
       "elements": [
         { "type": "chamber", "left_x": 140, "right_x": 940, "floor_y": 1560, "ceil_y": 460, "hatch_keyframes": [[0, 1.0], [6.0, 1.0]] },
         { "type": "water_level", "left_x": 140, "right_x": 940, "bottom_y": 1570, "y_keyframes": [[0, 520], [6.0, 480]] }

@@ -7,8 +7,8 @@
   "beat_zoom": 0.025,
   "audio": {
     "bgm": "synth",
-    "style": "tension",
-    "bpm": 128.0,
+    "style": "cyber_glitch",
+    "bpm": 132.0,
     "drop_time": 12.8,
     "bgm_volume": 0.36
   },
@@ -21,7 +21,9 @@
       "shakes": [[0.2, 24, 0.45]],
       "sfx": [
         { "time": 0.15, "kind": "vine_boom", "amp": 1.0 },
-        { "time": 1.5, "kind": "heartbeat", "amp": 0.85 }
+        { "time": 1.0, "kind": "countdown", "amp": 0.85 },
+        { "time": 2.0, "kind": "countdown", "amp": 0.85 },
+        { "time": 3.0, "kind": "countdown", "amp": 0.9 }
       ],
       "elements": [
         { "type": "crowd_grid", "cx": 540, "cy": 1090, "cols": 10, "rows": 10, "spacing_x": 86, "spacing_y": 72, "alive_keyframes": [[0, 100], [3.4, 100]], "hole_center": true },
@@ -71,7 +73,7 @@
       "sfx": [
         { "time": 1.65, "kind": "button_click", "amp": 1.0 },
         { "time": 1.7, "kind": "alarm", "amp": 0.9 },
-        { "time": 2.0, "kind": "cash", "amp": 0.9 }
+        { "time": 2.0, "kind": "coin_shower", "amp": 0.95 }
       ],
       "elements": [
         { "type": "ground", "y": 1380 },
@@ -146,8 +148,8 @@
       "camera": { "x": [[0, 540]], "y": [[0, 960]], "zoom": [[0, 1.05], [5.8, 1.12]] },
       "shakes": [[0.8, 18, 0.3], [2.2, 22, 0.3], [3.8, 26, 0.35]],
       "sfx": [
-        { "time": 0.8, "kind": "alarm", "amp": 0.8 },
-        { "time": 2.4, "kind": "boom", "amp": 0.85 },
+        { "time": 0.8, "kind": "glitch", "amp": 0.85 },
+        { "time": 2.4, "kind": "zap", "amp": 0.8 },
         { "time": 4.0, "kind": "alarm", "amp": 0.85 }
       ],
       "elements": [
@@ -173,8 +175,8 @@
       "camera": { "x": [[0, 540]], "y": [[0, 960]], "zoom": [[0, 1.06], [5.8, 1.15]] },
       "shakes": [[1.0, 20, 0.35], [3.0, 26, 0.4], [4.8, 28, 0.4]],
       "sfx": [
-        { "time": 1.0, "kind": "boom", "amp": 0.85 },
-        { "time": 3.0, "kind": "boom", "amp": 0.9 }
+        { "time": 1.0, "kind": "glitch", "amp": 0.9 },
+        { "time": 3.0, "kind": "braaam", "amp": 0.85 }
       ],
       "elements": [
         {
@@ -228,7 +230,8 @@
       ],
       "sfx": [
         { "time": 1.5, "kind": "button_click", "amp": 1.0 },
-        { "time": 1.55, "kind": "vine_boom", "amp": 1.0 }
+        { "time": 1.55, "kind": "vine_boom", "amp": 1.0 },
+        { "time": 1.8, "kind": "tinnitus", "amp": 0.85 }
       ],
       "elements": [
         { "type": "ground", "y": 1380 },
@@ -248,7 +251,9 @@
       "bg_style": "abyss",
       "transition_in": "flash_white",
       "camera": { "x": [[0, 540]], "y": [[0, 960]], "zoom": [[0, 1.08], [6.0, 0.98]] },
-      "sfx": [],
+      "sfx": [
+        { "time": 0.5, "kind": "church_bell", "amp": 0.9 }
+      ],
       "elements": [
         {
           "type": "bar_chart", "x": 90, "y": 320, "w": 900, "h": 155,

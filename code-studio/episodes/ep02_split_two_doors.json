@@ -5,9 +5,10 @@
   "duration": 42.0,
   "audio": {
     "bgm": "synth",
-    "bgm_volume": 0.36,
+    "style": "epic_braam",
+    "bgm_volume": 0.38,
     "drop_time": 12.0,
-    "bpm": 110.0
+    "bpm": 108.0
   },
   "phases": [
     {"start": 0.0,  "end": 11.0, "title": "DAY 1",   "weather": "dust"},
@@ -91,9 +92,11 @@
     {"start": 36.5, "end": 42.0, "text": "EASY NOW OR FREE LATER", "color": "gold"}
   ],
   "sfx_events": [
-    {"time": 12.0, "kind": "boom", "amp": 0.75},
-    {"time": 16.0, "kind": "cage_lock", "amp": 0.90},
+    {"time": 10.5, "kind": "riser", "amp": 0.85},
+    {"time": 12.0, "kind": "boom", "amp": 0.8},
+    {"time": 16.0, "kind": "impact_metal", "amp": 0.90},
     {"time": 24.0, "kind": "cage_lock", "amp": 1.05},
-    {"time": 34.5, "kind": "boom", "amp": 0.85}
+    {"time": 34.5, "kind": "braaam", "amp": 0.95},
+    {"time": 35.2, "kind": "ding", "amp": 0.75}
   ]
 }

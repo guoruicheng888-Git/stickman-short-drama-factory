@@ -30,7 +30,7 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
 
-def render_episode(json_path, fps=60, save_preview=False):
+def render_episode(json_path, fps=60, save_preview=False, remux_audio=False):
     t_start = time.time()
     p = Path(json_path)
     errs, warns = validate_json_file(p)
@@ -63,14 +63,36 @@ def render_episode(json_path, fps=60, save_preview=False):
         raise ValueError(f"未知 stage: {stage}")
 
     duration = prep["duration"]
-    total_frames = int(round(duration * fps))
-    print(f"\n==> 开始渲染 [{stage}] {p.name} -> {out_mp4.name} ({duration:.1f}s @ {fps}fps, {total_frames}帧)")
 
-    # 1. 合成 44.1kHz 同步音频轨
+    # 1. 合成 44.1kHz 真立体声同步音频轨
     build_final_audio_wav(
         duration, prep["sfx_events"], prep["weather_spans"],
-        script.get("audio", {"bgm": "synth"}), tmp_wav, ffmpeg_exe, STUDIO_DIR
+        script.get("audio", {"bgm": "synth"}), tmp_wav, ffmpeg_exe, STUDIO_DIR, seed_key=stem
     )
+
+    # 若指定 --remux-audio 且原 MP4 已存在，秒级无损替换立体声音轨
+    if remux_audio and out_mp4.is_file():
+        tmp_mp4 = out_dir / f"_remux_{stem}.mp4"
+        cmd = [
+            ffmpeg_exe, "-y", "-loglevel", "error",
+            "-i", str(out_mp4),
+            "-i", str(tmp_wav),
+            "-map", "0:v:0", "-map", "1:a:0",
+            "-c:v", "copy", "-c:a", "aac", "-ac", "2", "-b:a", "192k", "-shortest",
+            str(tmp_mp4)
+        ]
+        subprocess.run(cmd, check=True)
+        if tmp_wav.exists():
+            tmp_wav.unlink()
+        tmp_mp4.replace(out_mp4)
+        elapsed = time.time() - t_start
+        size_mb = out_mp4.stat().st_size / (1024 * 1024)
+        style_name = script.get("audio", {}).get("style", "phonk")
+        print(f"    [换音轨完成] {out_mp4.name} (style={style_name}) | 体积: {size_mb:.2f} MB | 耗时: {elapsed:.2f}s")
+        return out_mp4
+
+    total_frames = int(round(duration * fps))
+    print(f"\n==> 开始渲染 [{stage}] {p.name} -> {out_mp4.name} ({duration:.1f}s @ {fps}fps, {total_frames}帧)")
 
     # 2. 启动 FFmpeg RGBA 管道
     cmd = [
@@ -79,7 +101,7 @@ def render_episode(json_path, fps=60, save_preview=False):
         "-s", f"{W}x{H}", "-r", str(fps), "-i", "-",
         "-i", str(tmp_wav),
         "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p",
-        "-c:a", "aac", "-b:a", "192k", "-shortest",
+        "-c:a", "aac", "-ac", "2", "-b:a", "192k", "-shortest",
         str(out_mp4)
     ]
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
@@ -116,6 +138,7 @@ def main():
     ap.add_argument("target", help="JSON 剧本文件或包含多个 JSON 的目录")
     ap.add_argument("--fps", type=int, default=60, help="输出帧率（默认 60）")
     ap.add_argument("--preview", action="store_true", help="同时保存 4 张关键帧 PNG 供质检")
+    ap.add_argument("--remux-audio", action="store_true", help="无损替换已存在 MP4 的立体声 BGM 与 SFX 音轨（1 秒出片）")
     args = ap.parse_args()
 
     target = Path(args.target)
@@ -125,7 +148,7 @@ def main():
         return 2
 
     for f in files:
-        render_episode(f, fps=args.fps, save_preview=args.preview)
+        render_episode(f, fps=args.fps, save_preview=args.preview, remux_audio=args.remux_audio)
     return 0
 
 
