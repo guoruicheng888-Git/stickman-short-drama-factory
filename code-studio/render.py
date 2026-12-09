@@ -255,6 +255,13 @@ def archive_to_library(json_path, out_mp4, script, duration, archive_root=DEFAUL
     return target_mp4
 
 
+def _is_up_to_date(json_path, out_mp4):
+    """当输出 MP4 存在、体积有效且修改时间不早于 JSON 剧本时，视为已是最新"""
+    if not (out_mp4.is_file() and out_mp4.stat().st_size > 10240):
+        return False
+    return out_mp4.stat().st_mtime >= json_path.stat().st_mtime - 0.5
+
+
 def render_episode(json_path, fps=60, save_preview=False, remux_audio=False, new_music=False,
                    only_new=False, do_archive=None, archive_dir=DEFAULT_ARCHIVE_DIR):
     t_start = time.time()
@@ -272,9 +279,12 @@ def render_episode(json_path, fps=60, save_preview=False, remux_audio=False, new
     out_mp4 = out_dir / f"{stem}.mp4"
     tmp_wav = out_dir / f"_tmp_{stem}.wav"
 
-    if only_new and not remux_audio and out_mp4.is_file() and out_mp4.stat().st_size > 10240:
-        print(f"    [跳过已存在] {p.name} -> output/{out_mp4.name} 已存在")
-        return None
+    if only_new and not remux_audio:
+        if _is_up_to_date(p, out_mp4):
+            print(f"    [跳过最新] {p.name} -> output/{out_mp4.name} 已是最新")
+            return None
+        if out_mp4.is_file() and out_mp4.stat().st_size > 10240:
+            print(f"    [检测到剧本已更新，将自动重渲染] {p.name}")
 
     if do_archive is None:
         do_archive = (fps >= 60)
@@ -384,10 +394,10 @@ def _inspect_dry_run(json_path, only_new=False):
     stem = script.get("output_name", p.stem)
     out_mp4 = STUDIO_DIR / "output" / f"{stem}.mp4"
     exists = out_mp4.is_file() and out_mp4.stat().st_size > 10240
-    if only_new and exists:
-        print(f"    [跳过已存在] {p.name} -> output/{out_mp4.name}")
+    if only_new and _is_up_to_date(p, out_mp4):
+        print(f"    [跳过最新] {p.name} -> output/{out_mp4.name}")
         return False
-    tag = "待重渲染" if exists else "待渲染(新集)"
+    tag = "待重渲染(剧本已更新)" if exists else "待渲染(新集)"
     print(f"    [{tag}] {p.name} -> output/{out_mp4.name} | title={script.get('title', '')}")
     return True
 
@@ -400,7 +410,7 @@ def main():
     ap.add_argument("--preview", action="store_true", help="同时保存 4 张关键帧 PNG 供质检")
     ap.add_argument("--remux-audio", action="store_true", help="无损替换已存在 MP4 的立体声 BGM 与 SFX 音轨（1 秒出片）")
     ap.add_argument("--new-music", action="store_true", help="强制随机重新谱曲并卡点（盲盒抽新歌）")
-    ap.add_argument("--only-new", action="store_true", help="自动跳过 output/ 里已存在的视频，只渲染新写的 JSON 剧本")
+    ap.add_argument("--only-new", action="store_true", help="跳过 output/ 中已是最新（MP4 存在且晚于 JSON）的视频，自动渲染新写或刚修改过的剧本")
     ap.add_argument("--dry-run", action="store_true", help="仅列出待渲染与将跳过的剧本清单，不执行真实渲染")
     arch_grp = ap.add_mutually_exclusive_group()
     arch_grp.add_argument("--archive", dest="archive", action="store_true", default=None, help="强制归档至 成片库/（60fps 默认开启）")
