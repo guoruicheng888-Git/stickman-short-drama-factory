@@ -19,7 +19,9 @@ stickman-short-drama-factory/
 │   ├── PROMPT_FOR_LIGHT_MODEL.md            # 轻量模型 / Claude JSON 出稿规范
 │   ├── 低耗额批量生产操作手册.md               # 保姆级可复制粘贴 SOP
 │   ├── validate_script.py                   # JSON 剧本自动校验器（含前3秒 Hook 门禁）
-│   ├── render.py                            # 60fps 渲染与音画封装 CLI
+│   ├── render.py                            # 60fps 增量渲染（--only-new）与自动归档 CLI
+│   ├── remux_tool.py                        # 单视频 1 秒无损盲盒换歌与锁定 CLI
+│   ├── 一键渲染新剧本.bat                     # Windows 双击一键增量渲染新写剧本并自动入库
 │   ├── engine/                              # 共享渲染核心（core/rig/props/weather/audio/scene_draw）
 │   ├── stages/                              # 舞台驱动器（director V2 + versus/split/story V1）
 │   ├── episodes/                            # 6 份即跑即用标杆 JSON 剧本（含 3 份 V2 非鸡汤样片）
@@ -54,9 +56,9 @@ stickman-short-drama-factory/
    直接发送给 Claude：
    > 请按 `code-studio/PROMPT_FOR_LIGHT_MODEL.md` 规范，参考 `v2_ep01_100_dollar_test.json`，为我原创 1 份非鸡汤、前 3 秒强钩子的剧本保存为 `code-studio/episodes/v2_ep04_test.json` 并通过校验。
 
-   校验 `[PASS]` 后在终端本地 0 额度渲染：
+   校验 `[PASS]` 后在终端本地 0 额度一键增量渲染所有新剧本（自动跳过老集，60fps 自动归档至 `成片库/` 并配上专属换歌开关）：
    ```bash
-   python code-studio/render.py code-studio/episodes/v2_ep04_test.json --fps 60
+   python code-studio/render.py code-studio/episodes/ --fps 60 --only-new
    ```
 
 ---

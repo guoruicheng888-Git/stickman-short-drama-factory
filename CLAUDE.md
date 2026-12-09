@@ -21,7 +21,11 @@ This repository houses two complementary pipelines for creating **YouTube Shorts
         python code-studio/validate_script.py code-studio/episodes/
         ```
         Fix any `[ERR]` or `[WARN]` until all scripts report `[PASS] (ERR=0, WARN=0)`.
-     5. **Do NOT automatically run `code-studio/render.py` unless asked**—output the terminal command for the user to run locally at zero AI quota:
+     5. **Do NOT automatically run `code-studio/render.py` unless asked**—output the zero-AI-quota terminal command for the user to run locally (use `--only-new` for effortless incremental batch rendering & auto-archiving into `成片库/`):
+        ```bash
+        python code-studio/render.py code-studio/episodes/ --fps 60 --only-new
+        ```
+        Or for a single episode:
         ```bash
         python code-studio/render.py code-studio/episodes/<target>.json --fps 60
         ```

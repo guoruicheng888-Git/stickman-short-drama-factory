@@ -33,13 +33,14 @@ description: 对标 @mindframeanim 的纯血 2D 极简暗黑火柴人 YouTube Sh
    python code-studio/validate_script.py code-studio/episodes/
    ```
 4. **本地 0 额度渲染与 1 秒盲盒抽新曲**：
-   - 全片 60fps 出片（除非用户明确要求，日常 Agent 不要替用户挂机跑全片渲染，把命令给出即可）：
+   - 一键增量渲染所有新写的 60fps 剧本并自动归档至 `成片库/`（除非用户明确要求，日常 Agent 不要替用户挂机跑全片渲染，把固定命令给出即可）：
      ```bash
-     python code-studio/render.py code-studio/episodes/v2_epXX_<slug>.json --fps 60
+     python code-studio/render.py code-studio/episodes/ --fps 60 --only-new
      ```
+     *(若只渲染单集，可传具体文件路径 `code-studio/episodes/<target>.json --fps 60`；加 `--dry-run` 可先预览待渲染与将跳过的集数。)*
    - 觉得配乐不够炸或想换一首全新随机卡点 BGM，加 `--remux-audio --new-music` **1 秒无损盲盒重谱新曲**（终端会输出 `seed=xxx` 方便锁定）：
      ```bash
-     python code-studio/render.py code-studio/episodes/v2_epXX_<slug>.json --remux-audio --new-music
+     python code-studio/render.py code-studio/episodes/<target>.json --remux-audio --new-music
      ```
 
 ---
