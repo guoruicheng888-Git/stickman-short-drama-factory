@@ -983,11 +983,11 @@ def build_final_audio_wav(duration, sfx_events, weather_spans, audio_cfg, out_wa
         duck = np.clip(1.0 - sfx_env * 0.45, 0.58, 1.0).astype(np.float32)
         mix = np.tanh(sfx_st * 0.88 + bgm_st * (duck[:, None] * bgm_vol * 1.48))
         _write_wav(out_wav, mix)
-        return
+        return {"seed": seed_val, "summary": genome["summary"], "style": style}
 
     if local_bgm is None:
         _write_wav(out_wav, np.tanh(sfx_st * 0.92))
-        return
+        return {"seed": None, "summary": "SFX Only", "style": "none"}
 
     # 使用本地免版权 BGM 通过 FFmpeg sidechain/amix 压混
     tmp_sfx = Path(out_wav).with_name("_tmp_sfx_only.wav")
@@ -1003,6 +1003,7 @@ def build_final_audio_wav(duration, sfx_events, weather_spans, audio_cfg, out_wa
     subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     if tmp_sfx.exists():
         tmp_sfx.unlink()
+    return {"seed": None, "summary": f"Local BGM: {local_bgm.name}", "style": style}
 
 
 def _write_wav(path, float_arr):
