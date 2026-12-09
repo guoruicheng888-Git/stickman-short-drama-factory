@@ -82,7 +82,8 @@
 | `dark_trap` | 冰冷音乐盒/铃铛旋律 + 长滑音 808 + 高速 Hi-Hat Roll | 136 | 高冷都市人性、背刺算计、暗黑复仇 |
 | `horror_drone` | 深渊水下共振 Drone + 金属滴水回声 + 微颤不协和弦 | 96 | 密室溺水、窒息倒计时、细思极恐反转 |
 
-### 32 种电影级分层 SFX (`sfx[].kind`)
+### 32 种电影级分层 SFX (`sfx[].kind` · 全自动同调锁音 + 4 大声色套件随 BGM 随机切换)
+- 每次切换 `seed` 换 BGM 时，全部音效的音高自动锁定当前调性音阶，并随 `seed` 自动切换 `cinematic_heavy`（影院厚重）/ `cyber_digital`（赛博脉冲）/ `organic_foley`（拟真木石）/ `dark_metallic`（暗黑金属）4 套声色套件！
 - **冲击重击**：`punch`（拳击闷响）、`kick`（飞踹甩腿）、`boom`（重低音坠落）、`slam`（巨块砸地）、`vine_boom`（短视频灵魂重低音）、`braaam`（好莱坞铜管齐奏爆破）、`impact_metal`（金属碰撞铁夹/铁壁）
 - **转场蓄势**：`whoosh`（左→右扫频切镜风声）、`riser`（1.8s 升调紧张铺垫，放在高潮前极炸）、`reverse_swell`（0.75s 反向吸气骤停蓄势）、`glitch`（电流数字故障闪烁）、`record_scratch`（唱片急刹！适合反转打脸瞬间）
 - **破坏危险**：`crack`（裂纹崩开）、`shatter`（碎裂）、`glass_break`（多片脆玻璃崩碎）、`alarm`（双音紧迫红警报）、`zap`（高压电击失真）、`tinnitus`（1.4s 晕眩高音耳鸣，适合被重创/沉水瞬间）

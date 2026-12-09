@@ -652,12 +652,35 @@ BGM_SYNTH_MAP = {
     "horror_drone": synthesize_horror_drone_bgm,
 }
 
+SFX_KITS = ("cinematic_heavy", "cyber_digital", "organic_foley", "dark_metallic")
 
-def synthesize_sfx_track(duration, sfx_events, weather_spans):
-    """合成全部 32 种分层立体声电影级 SFX 与立体声环境天气底噪"""
+
+def _scale_hz(genome, degree=0, oct_shift=0):
+    """按当前随机 BGM 的调性与音阶换算和谐音高，使全片 SFX 与 BGM 同调共振"""
+    if genome and "root_midi" in genome and "scale" in genome:
+        root = int(genome["root_midi"])
+        sc = genome["scale"]
+    else:
+        root = 38  # 默认 D2
+        sc = [0, 2, 3, 5, 7, 8, 10]
+    semi = sc[degree % len(sc)] + 12 * (degree // len(sc))
+    return _midi_to_hz(root + semi + 12 * int(oct_shift))
+
+
+def synthesize_sfx_track(duration, sfx_events, weather_spans, seed=2026, genome=None):
+    """兼容接口：返回 (N, 2) 立体声 SFX 数组"""
+    st_sfx, _ = synthesize_sfx_track_with_kit(duration, sfx_events, weather_spans, seed=seed, genome=genome)
+    return st_sfx
+
+
+def synthesize_sfx_track_with_kit(duration, sfx_events, weather_spans, seed=2026, genome=None):
+    """合成同调性联动 + 4 大声色套件随机切换的 32 种立体声电影级 SFX"""
     n = int(SR * duration)
     st_sfx = np.zeros((n, 2), dtype=np.float32)
-    rng = np.random.default_rng(2026)
+    rng = np.random.default_rng((int(seed) ^ 0x5F3759DF) & 0xFFFFFFFF)
+    sfx_kit = SFX_KITS[int(rng.integers(0, len(SFX_KITS)))]
+    whoosh_dir = 1.0 if rng.random() > 0.5 else -1.0
+
     white = rng.standard_normal(n).astype(np.float32)
     pink = np.convolve(white, np.ones(14, dtype=np.float32) / 14.0, mode="same")
     rain_hiss = np.convolve(white, np.array([1.0, -0.72], dtype=np.float32), mode="same")
@@ -678,131 +701,174 @@ def synthesize_sfx_track(duration, sfx_events, weather_spans):
     weather_mono = rain_hiss * env_rain + pink * env_blizz + pink * 0.015
     st_sfx += _stereoize(weather_mono, delay_ms=13.0, width=0.55)
 
-    # 2. 离散事件 SFX（加入 ±4% 随机音高漂移防重复机械感）
+    # 当前调性基础频率（让带音高的音效随每次 BGM 自动变调！）
+    f_root_low = _scale_hz(genome, 0, oct_shift=0)      # C2-B2 (40-62Hz)
+    f_root_mid = _scale_hz(genome, 0, oct_shift=2)      # C4-B4 (260-495Hz)
+    f_fifth_hi = _scale_hz(genome, 4, oct_shift=3)      # 五度高音
+    f_root_hi1 = _scale_hz(genome, 0, oct_shift=4)      # 主音高八度
+    f_third_hi = _scale_hz(genome, 2, oct_shift=4)      # 三度高音
+    f_oct_top  = _scale_hz(genome, 0, oct_shift=5)      # 极高八度
+
+    # 2. 离散事件 SFX（随 sfx_kit 切换波形/谐波/混响纹理 + 调性锁音 + ±6% 随机抖动）
     for ev in sfx_events:
         kind = ev.get("kind", "punch")
         t0 = float(ev.get("time", 0.0))
         amp = float(ev.get("amp", 0.85))
-        pan = float(ev.get("pan", rng.uniform(-0.18, 0.18)))
-        pj = float(rng.uniform(0.96, 1.04))  # 防机械重复微音高抖动
+        pan = float(ev.get("pan", rng.uniform(-0.22, 0.22)))
+        pj = float(rng.uniform(0.94, 1.06))
         idx = int(t0 * SR)
         if idx < 0 or idx >= n:
             continue
 
         if kind in ("punch", "hit"):
-            ds = min(int(0.16 * SR), n - idx)
+            ds = min(int(0.19 * SR), n - idx)
             lt = np.arange(ds, dtype=np.float32) / SR
-            thud = np.sin(2.0 * math.pi * (132.0 * pj * np.exp(-lt * 22.0)) * lt) * np.exp(-lt * 24.0)
-            clang = np.sin(2.0 * math.pi * 620.0 * pj * lt) * np.exp(-lt * 46.0) * 0.22
-            burst = white[idx:idx + ds] * np.exp(-lt * 55.0) * 0.32
-            _add_pan(st_sfx, idx, (thud * 0.60 + clang + burst) * amp, pan=pan)
+            if sfx_kit == "cyber_digital":
+                w = np.tanh((np.sin(2.0 * math.pi * (165.0 * pj * np.exp(-lt * 26.0)) * lt) + white[idx:idx + ds] * 0.55) * 2.2) * np.exp(-lt * 24.0)
+            elif sfx_kit == "dark_metallic":
+                w = (np.sin(2.0 * math.pi * (135.0 * pj * np.exp(-lt * 20.0)) * lt) * 0.55 + np.sin(2.0 * math.pi * f_root_mid * 2.3 * lt) * np.exp(-lt * 18.0) * 0.35 + pink[idx:idx + ds] * np.exp(-lt * 35.0) * 0.35)
+            elif sfx_kit == "organic_foley":
+                w = (np.sin(2.0 * math.pi * (112.0 * pj * np.exp(-lt * 28.0)) * lt) * 0.72 + pink[idx:idx + ds] * np.exp(-lt * 48.0) * 0.45)
+            else:  # cinematic_heavy
+                w = (np.sin(2.0 * math.pi * (128.0 * pj * np.exp(-lt * 18.0) + 36.0) * lt) * 0.7 + white[idx:idx + ds] * np.exp(-lt * 45.0) * 0.35) * np.exp(-lt * 15.0)
+            _add_pan(st_sfx, idx, w * amp, pan=pan)
 
         elif kind == "kick":
-            ds = min(int(0.30 * SR), n - idx)
+            ds = min(int(0.32 * SR), n - idx)
             lt = np.arange(ds, dtype=np.float32) / SR
-            k_hit = np.sin(2.0 * math.pi * (185.0 * pj * np.exp(-lt * 18.0) + 42.0) * lt) * np.exp(-lt * 11.0)
-            k_snap = white[idx:idx + ds] * np.exp(-lt * 36.0) * 0.58
-            _add_pan(st_sfx, idx, np.tanh((k_hit + k_snap) * 1.45) * amp, pan=pan)
+            f_start = 210.0 if sfx_kit == "cyber_digital" else (160.0 if sfx_kit == "organic_foley" else 185.0)
+            k_hit = np.sin(2.0 * math.pi * (f_start * pj * np.exp(-lt * 18.0) + 40.0) * lt) * np.exp(-lt * 11.0)
+            k_snap = white[idx:idx + ds] * np.exp(-lt * (28.0 if sfx_kit == "cinematic_heavy" else 42.0)) * 0.58
+            metal = (np.sin(2.0 * math.pi * f_root_mid * 1.48 * lt) * np.exp(-lt * 24.0) * 0.30) if sfx_kit == "dark_metallic" else 0.0
+            _add_pan(st_sfx, idx, np.tanh((k_hit + k_snap + metal) * 1.45) * amp, pan=pan)
 
         elif kind in ("boom", "slam"):
-            ds = min(int(0.90 * SR), n - idx)
+            ds = min(int(0.95 * SR), n - idx)
             lt = np.arange(ds, dtype=np.float32) / SR
-            boom = np.sin(2.0 * math.pi * (86.0 * pj * np.exp(-lt * 3.8)) * lt) * np.exp(-lt * 3.1)
+            boom = np.sin(2.0 * math.pi * (max(44.0, f_root_low * 1.8) * pj * np.exp(-lt * 3.8) + 28.0) * lt) * np.exp(-lt * 3.0)
+            if sfx_kit == "dark_metallic":
+                boom += np.sin(2.0 * math.pi * f_root_mid * lt) * np.exp(-lt * 7.0) * 0.22
+            elif sfx_kit == "cyber_digital":
+                boom = np.tanh(boom * 1.9) * 0.85
             _add_pan(st_sfx, idx, boom * amp, pan=0.0)
 
         elif kind == "vine_boom":
-            ds = min(int(1.10 * SR), n - idx)
+            ds = min(int(1.15 * SR), n - idx)
             lt = np.arange(ds, dtype=np.float32) / SR
-            sub = np.sin(2.0 * math.pi * (98.0 * pj * np.exp(-lt * 5.5) + 34.0) * lt) * np.exp(-lt * 2.5)
-            hit = pink[idx:idx + ds] * np.exp(-lt * 18.0) * 0.45
-            _pan_stereo_pair(st_sfx, idx, _stereoize(np.tanh((sub * 0.95 + hit) * 1.45) * amp, delay_ms=8.0, width=0.35))
+            sub = np.sin(2.0 * math.pi * (f_root_low * 2.2 * pj * np.exp(-lt * 5.2) + 34.0) * lt) * np.exp(-lt * 2.4)
+            hit = pink[idx:idx + ds] * np.exp(-lt * (14.0 if sfx_kit == "cinematic_heavy" else 22.0)) * 0.45
+            if sfx_kit == "dark_metallic":
+                hit += np.sin(2.0 * math.pi * f_root_mid * 1.414 * lt) * np.exp(-lt * 9.0) * 0.25
+            pair = _stereoize(np.tanh((sub * 0.95 + hit) * 1.45) * amp, delay_ms=9.0, width=0.40)
+            if sfx_kit in ("cinematic_heavy", "dark_metallic"):
+                pair = _add_reverb(pair, taps=((0.051, 0.22), (0.109, 0.12)))
+            _pan_stereo_pair(st_sfx, idx, pair)
 
         elif kind == "braaam":
-            ds = min(int(1.50 * SR), n - idx)
+            ds = min(int(1.55 * SR), n - idx)
             lt = np.arange(ds, dtype=np.float32) / SR
-            br = _synth_braam(lt, 55.0 * pj) * 0.55
-            _pan_stereo_pair(st_sfx, idx, _add_reverb(_stereoize(br * amp, delay_ms=15.0, width=0.55)))
+            f_br = f_root_low * (1.5 if sfx_kit == "dark_metallic" else 1.0)
+            br = _synth_braam(lt, f_br) * 0.56
+            if sfx_kit == "cyber_digital":
+                br = np.tanh(br * 1.7 + np.sin(2.0 * math.pi * f_br * 3.0 * lt) * np.exp(-lt * 2.0) * 0.2)
+            _pan_stereo_pair(st_sfx, idx, _add_reverb(_stereoize(br * amp, delay_ms=15.0, width=0.58)))
 
         elif kind == "impact_metal":
-            ds = min(int(0.85 * SR), n - idx)
+            ds = min(int(0.90 * SR), n - idx)
             lt = np.arange(ds, dtype=np.float32) / SR
+            m_ratios = (1.0, 2.38, 4.07) if sfx_kit != "organic_foley" else (1.0, 1.5, 2.0)
             m = (
-                np.sin(2.0 * math.pi * 412.0 * pj * lt) * np.exp(-lt * 6.5) * 0.45
-                + np.sin(2.0 * math.pi * 987.0 * pj * lt) * np.exp(-lt * 9.0) * 0.32
-                + np.sin(2.0 * math.pi * 1680.0 * pj * lt) * np.exp(-lt * 14.0) * 0.25
-                + pink[idx:idx + ds] * np.exp(-lt * 28.0) * 0.45
+                np.sin(2.0 * math.pi * f_root_mid * m_ratios[0] * pj * lt) * np.exp(-lt * 6.0) * 0.45
+                + np.sin(2.0 * math.pi * f_root_mid * m_ratios[1] * pj * lt) * np.exp(-lt * 8.5) * 0.34
+                + np.sin(2.0 * math.pi * f_root_mid * m_ratios[2] * pj * lt) * np.exp(-lt * 13.0) * 0.25
+                + pink[idx:idx + ds] * np.exp(-lt * 26.0) * 0.45
             )
-            _add_pan(st_sfx, idx, np.tanh(m * 1.3) * amp * 0.78, pan=pan)
+            _pan_stereo_pair(st_sfx, idx, _add_reverb(_stereoize(np.tanh(m * 1.3) * amp * 0.75, delay_ms=11.0, width=0.45)))
 
         elif kind == "whoosh":
-            ds = min(int(0.26 * SR), n - idx)
+            ds = min(int(0.28 * SR), n - idx)
             lt = np.arange(ds, dtype=np.float32) / SR
             env = np.sin(math.pi * lt / max(1e-4, ds / SR))
-            wh = np.convolve(white[idx:idx + ds], np.array([1.0, -0.62], dtype=np.float32), mode="same") * env
+            if sfx_kit == "cyber_digital":
+                wh = np.sin(2.0 * math.pi * (f_root_mid * (1.0 + 2.5 * lt / max(1e-4, ds / SR))) * lt) * 0.28 + white[idx:idx + ds] * 0.55
+            else:
+                wh = np.convolve(white[idx:idx + ds], np.array([1.0, -0.62], dtype=np.float32), mode="same")
+            wh *= env
             st_wh = np.empty((ds, 2), dtype=np.float32)
-            st_wh[:, 0] = wh * (1.0 - np.linspace(0.0, 0.5, ds, dtype=np.float32))
-            st_wh[:, 1] = wh * np.linspace(0.5, 1.0, ds, dtype=np.float32)
+            ramp_a = np.linspace(1.0, 0.45, ds, dtype=np.float32)
+            ramp_b = np.linspace(0.45, 1.0, ds, dtype=np.float32)
+            st_wh[:, 0] = wh * (ramp_a if whoosh_dir > 0 else ramp_b)
+            st_wh[:, 1] = wh * (ramp_b if whoosh_dir > 0 else ramp_a)
             _pan_stereo_pair(st_sfx, idx, st_wh * amp * 0.46)
 
         elif kind == "riser":
             ds = min(int(1.80 * SR), n - idx)
             lt = np.arange(ds, dtype=np.float32) / SR
             prog = lt / max(1e-4, ds / SR)
-            freq_r = 110.0 * (2.0 ** (3.2 * prog))
-            sw = np.sin(2.0 * math.pi * freq_r * lt * 0.5) * 0.35 + pink[idx:idx + ds] * 0.65
-            _pan_stereo_pair(st_sfx, idx, _stereoize(sw * (prog ** 2.4) * amp * 0.52, delay_ms=12.0, width=0.5))
+            freq_r = (f_root_mid * 0.5) * (2.0 ** (2.6 * prog))
+            if sfx_kit == "cyber_digital":
+                osc = (2.0 * ((freq_r * lt) % 1.0) - 1.0) * 0.35 + white[idx:idx + ds] * 0.50
+            elif sfx_kit == "dark_metallic":
+                osc = np.sin(2.0 * math.pi * freq_r * lt) * 0.40 + np.sin(2.0 * math.pi * freq_r * 1.498 * lt) * 0.25 + pink[idx:idx + ds] * 0.45
+            else:
+                osc = np.sin(2.0 * math.pi * freq_r * lt * 0.5) * 0.35 + pink[idx:idx + ds] * 0.65
+            _pan_stereo_pair(st_sfx, idx, _stereoize(osc * (prog ** 2.3) * amp * 0.52, delay_ms=13.0, width=0.55))
 
         elif kind == "reverse_swell":
             ds = min(int(0.75 * SR), n - idx)
             lt = np.arange(ds, dtype=np.float32) / SR
             prog = lt / max(1e-4, ds / SR)
-            tone = (np.sin(2.0 * math.pi * 523.25 * lt) * 0.4 + white[idx:idx + ds] * 0.5) * (prog ** 3.5)
-            _pan_stereo_pair(st_sfx, idx, _stereoize(tone * amp * 0.55, delay_ms=10.0, width=0.45))
+            chord_w = np.sin(2.0 * math.pi * f_root_mid * lt) * 0.35 + np.sin(2.0 * math.pi * f_fifth_hi * 0.5 * lt) * 0.25
+            tone = (chord_w + white[idx:idx + ds] * 0.45) * (prog ** 3.4)
+            _pan_stereo_pair(st_sfx, idx, _add_reverb(_stereoize(tone * amp * 0.55, delay_ms=11.0, width=0.50)))
 
         elif kind == "glitch":
-            ds = min(int(0.22 * SR), n - idx)
+            ds = min(int(0.24 * SR), n - idx)
             lt = np.arange(ds, dtype=np.float32) / SR
-            slices = np.floor(lt * 45.0)
-            fq = 260.0 + ((slices * 197.0) % 1300.0)
+            rate = 62.0 if sfx_kit == "cyber_digital" else 42.0
+            slices = np.floor(lt * rate)
+            fq = f_root_mid + ((slices * 233.0) % 1450.0)
             gl = np.sign(np.sin(2.0 * math.pi * fq * lt)) * 0.38 + white[idx:idx + ds] * 0.35
-            _add_pan(st_sfx, idx, gl * np.exp(-lt * 8.0) * amp * 0.60, pan=rng.uniform(-0.6, 0.6))
+            _add_pan(st_sfx, idx, gl * np.exp(-lt * 8.0) * amp * 0.60, pan=rng.uniform(-0.65, 0.65))
 
         elif kind == "record_scratch":
             ds = min(int(0.32 * SR), n - idx)
             lt = np.arange(ds, dtype=np.float32) / SR
-            f_sc = 950.0 * np.exp(-lt * 11.0) + 180.0 * np.sin(lt * 55.0)
-            sc = np.tanh(np.sin(2.0 * math.pi * np.abs(f_sc) * lt) * 2.4) * np.exp(-lt * 7.5)
-            _add_pan(st_sfx, idx, sc * amp * 0.65, pan=-0.2)
+            f_sc = (f_fifth_hi * 0.9) * np.exp(-lt * 10.5) + 190.0 * np.sin(lt * (68.0 if sfx_kit == "cyber_digital" else 52.0))
+            sc = np.tanh(np.sin(2.0 * math.pi * np.abs(f_sc) * lt) * 2.5) * np.exp(-lt * 7.5)
+            _add_pan(st_sfx, idx, sc * amp * 0.66, pan=-0.25 if whoosh_dir > 0 else 0.25)
 
         elif kind in ("crack", "shatter", "break"):
             ds = min(int(0.90 * SR), n - idx)
             lt = np.arange(ds, dtype=np.float32) / SR
-            crash = (pink[idx:idx + ds] * 1.35 + np.sin(2.0 * math.pi * 65.0 * pj * np.exp(-lt * 4.5) * lt)) * np.exp(-lt * 3.8)
-            _pan_stereo_pair(st_sfx, idx, _stereoize(crash * amp, delay_ms=9.0, width=0.45))
+            crash = (pink[idx:idx + ds] * 1.35 + np.sin(2.0 * math.pi * (f_root_low * 1.5) * pj * np.exp(-lt * 4.5) * lt)) * np.exp(-lt * 3.8)
+            _pan_stereo_pair(st_sfx, idx, _stereoize(crash * amp, delay_ms=10.0, width=0.50))
 
         elif kind == "glass_break":
-            ds = min(int(0.70 * SR), n - idx)
+            ds = min(int(0.72 * SR), n - idx)
             lt = np.arange(ds, dtype=np.float32) / SR
             g = white[idx:idx + ds] * np.exp(-lt * 12.0) * 0.55
-            for s_i in range(6):
+            for s_i in range(7):
                 t_off = int(rng.uniform(0.0, 0.18) * ds)
                 klen = ds - t_off
                 if klen > 20:
                     slt = np.arange(klen, dtype=np.float32) / SR
-                    g[t_off:] += np.sin(2.0 * math.pi * rng.uniform(2400.0, 5200.0) * slt) * np.exp(-slt * 22.0) * 0.25
-            _pan_stereo_pair(st_sfx, idx, _stereoize(g * amp * 0.75, delay_ms=14.0, width=0.6))
+                    fc_g = _scale_hz(genome, s_i, oct_shift=4) * rng.uniform(1.8, 3.2)
+                    g[t_off:] += np.sin(2.0 * math.pi * fc_g * slt) * np.exp(-slt * 22.0) * 0.25
+            _pan_stereo_pair(st_sfx, idx, _add_reverb(_stereoize(g * amp * 0.72, delay_ms=14.0, width=0.6)))
 
         elif kind == "alarm":
             ds = min(int(0.48 * SR), n - idx)
             lt = np.arange(ds, dtype=np.float32) / SR
-            f_al = 740.0 + 240.0 * np.sin(2.0 * math.pi * 6.5 * lt)
-            al = np.sin(2.0 * math.pi * f_al * lt) * np.exp(-lt * 3.4)
-            _add_pan(st_sfx, idx, np.tanh(al * 1.25) * amp * 0.38, pan=pan)
+            lfo_spd = 9.0 if sfx_kit == "cyber_digital" else 6.0
+            f_al = f_fifth_hi * 0.75 + 220.0 * np.sin(2.0 * math.pi * lfo_spd * lt)
+            al = (np.sign(np.sin(2.0 * math.pi * f_al * lt)) * 0.35 if sfx_kit == "cyber_digital" else np.sin(2.0 * math.pi * f_al * lt)) * np.exp(-lt * 3.4)
+            _add_pan(st_sfx, idx, np.tanh(al * 1.3) * amp * 0.38, pan=pan)
 
         elif kind == "zap":
             ds = min(int(0.20 * SR), n - idx)
             lt = np.arange(ds, dtype=np.float32) / SR
-            z = np.sin(2.0 * math.pi * (1400.0 * pj * np.exp(-lt * 22.0) + 120.0) * lt) * np.exp(-lt * 16.0)
+            z = np.sin(2.0 * math.pi * (f_root_hi1 * 1.1 * pj * np.exp(-lt * 22.0) + 120.0) * lt) * np.exp(-lt * 16.0)
             bz = white[idx:idx + ds] * np.sin(2.0 * math.pi * 120.0 * lt) * np.exp(-lt * 18.0) * 0.5
             _add_pan(st_sfx, idx, np.tanh((z + bz) * 1.4) * amp * 0.65, pan=pan)
 
@@ -810,46 +876,63 @@ def synthesize_sfx_track(duration, sfx_events, weather_spans):
             ds = min(int(1.40 * SR), n - idx)
             lt = np.arange(ds, dtype=np.float32) / SR
             env = np.minimum(1.0, lt / 0.12) * np.exp(-lt * 1.9)
-            tin = np.sin(2.0 * math.pi * 3450.0 * lt) * env * 0.24
-            _pan_stereo_pair(st_sfx, idx, _stereoize(tin * amp, delay_ms=6.0, width=0.3))
+            f_tin = f_oct_top * (1.5 if f_oct_top < 2400.0 else 1.0)
+            tin = np.sin(2.0 * math.pi * f_tin * lt) * env * 0.22
+            _pan_stereo_pair(st_sfx, idx, _stereoize(tin * amp, delay_ms=6.0, width=0.35))
 
         elif kind == "button_click":
             ds = min(int(0.14 * SR), n - idx)
             lt = np.arange(ds, dtype=np.float32) / SR
-            clk = (np.sin(2.0 * math.pi * 920.0 * pj * lt) * 0.5 + np.sin(2.0 * math.pi * 240.0 * pj * lt) * 0.6) * np.exp(-lt * 34.0)
+            if sfx_kit == "cyber_digital":
+                clk = (np.sign(np.sin(2.0 * math.pi * f_fifth_hi * lt)) * 0.4 + np.sin(2.0 * math.pi * f_root_mid * lt) * 0.5) * np.exp(-lt * 36.0)
+            else:
+                clk = (np.sin(2.0 * math.pi * f_fifth_hi * pj * lt) * 0.5 + np.sin(2.0 * math.pi * f_root_mid * 0.7 * pj * lt) * 0.6) * np.exp(-lt * 32.0)
             _add_pan(st_sfx, idx, clk * amp * 0.75, pan=pan)
 
         elif kind == "cash":
-            ds = min(int(0.32 * SR), n - idx)
+            ds = min(int(0.36 * SR), n - idx)
             lt = np.arange(ds, dtype=np.float32) / SR
-            c1 = np.sin(2.0 * math.pi * 1568.0 * pj * lt) * np.exp(-lt * 16.0)
-            c2 = np.where(lt > 0.06, np.sin(2.0 * math.pi * 2093.0 * pj * (lt - 0.06)) * np.exp(-(lt - 0.06) * 14.0), 0.0)
+            f1 = f_root_hi1 * 1.0
+            f2 = f_fifth_hi * 2.0 if f_fifth_hi < 1400.0 else f_fifth_hi
+            c1 = np.sin(2.0 * math.pi * f1 * pj * lt) * np.exp(-lt * 15.0)
+            c2 = np.where(lt > 0.06, np.sin(2.0 * math.pi * f2 * pj * (lt - 0.06)) * np.exp(-(lt - 0.06) * 13.0), 0.0)
+            if sfx_kit == "dark_metallic":
+                c1 += np.sin(2.0 * math.pi * f1 * 2.756 * lt) * np.exp(-lt * 22.0) * 0.3
             _add_pan(st_sfx, idx, (c1 + c2) * amp * 0.44, pan=pan)
 
         elif kind == "coin_shower":
-            ds = min(int(0.75 * SR), n - idx)
+            ds = min(int(0.78 * SR), n - idx)
             for ci in range(8):
                 off = int((ci * 0.07 + rng.uniform(0.0, 0.03)) * SR)
                 if off >= ds:
                     continue
                 clen = ds - off
                 clt = np.arange(clen, dtype=np.float32) / SR
-                fc = rng.uniform(1800.0, 3400.0)
-                coin = np.sin(2.0 * math.pi * fc * clt) * np.exp(-clt * 18.0) * 0.24
+                fc = _scale_hz(genome, ci, oct_shift=4)
+                while fc < 1600.0:
+                    fc *= 2.0
+                coin = np.sin(2.0 * math.pi * fc * pj * clt) * np.exp(-clt * 17.0) * 0.25
                 _add_pan(st_sfx, idx + off, coin * amp, pan=rng.uniform(-0.65, 0.65))
 
         elif kind == "countdown":
             ds = min(int(0.18 * SR), n - idx)
             lt = np.arange(ds, dtype=np.float32) / SR
-            cd = (np.sin(2.0 * math.pi * 880.0 * pj * lt) * 0.7 + np.sin(2.0 * math.pi * 1760.0 * pj * lt) * 0.3) * np.exp(-lt * 20.0)
+            f_cd = f_fifth_hi
+            cd = (np.sin(2.0 * math.pi * f_cd * lt) * 0.7 + np.sin(2.0 * math.pi * f_cd * 2.0 * lt) * 0.3) * np.exp(-lt * 20.0)
             _add_pan(st_sfx, idx, cd * amp * 0.48, pan=0.0)
 
         elif kind == "msg_ping":
-            ds = min(int(0.24 * SR), n - idx)
+            ds = min(int(0.26 * SR), n - idx)
             lt = np.arange(ds, dtype=np.float32) / SR
-            p1 = np.sin(2.0 * math.pi * 1174.66 * pj * lt) * np.exp(-lt * 26.0)
-            p2 = np.where(lt > 0.055, np.sin(2.0 * math.pi * 1567.98 * pj * (lt - 0.055)) * np.exp(-(lt - 0.055) * 18.0), 0.0)
-            _add_pan(st_sfx, idx, (p1 + p2) * amp * 0.42, pan=pan)
+            f1 = f_root_hi1
+            f2 = f_third_hi * 2.0 if f_third_hi < f1 else f_third_hi
+            if sfx_kit == "organic_foley":
+                p_wave = (np.sin(2.0 * math.pi * f1 * 0.75 * lt) + 0.3 * np.sin(2.0 * math.pi * f2 * 0.75 * (lt - 0.05))) * np.exp(-lt * 24.0)
+            else:
+                p1 = np.sin(2.0 * math.pi * f1 * pj * lt) * np.exp(-lt * 26.0)
+                p2 = np.where(lt > 0.055, np.sin(2.0 * math.pi * f2 * pj * (lt - 0.055)) * np.exp(-(lt - 0.055) * 18.0), 0.0)
+                p_wave = p1 + p2
+            _add_pan(st_sfx, idx, p_wave * amp * 0.42, pan=pan)
 
         elif kind == "shutter":
             ds = min(int(0.12 * SR), n - idx)
@@ -859,22 +942,29 @@ def synthesize_sfx_track(duration, sfx_events, weather_spans):
             _add_pan(st_sfx, idx, (s1 + s2) * amp * 0.65, pan=pan)
 
         elif kind == "ding":
-            ds = min(int(0.95 * SR), n - idx)
+            ds = min(int(1.05 * SR), n - idx)
             lt = np.arange(ds, dtype=np.float32) / SR
-            dg = (np.sin(2.0 * math.pi * 1046.5 * lt) * 0.65 + np.sin(2.0 * math.pi * 2093.0 * lt) * 0.30) * np.exp(-lt * 3.6)
-            _pan_stereo_pair(st_sfx, idx, _add_reverb(_stereoize(dg * amp * 0.42, delay_ms=11.0, width=0.45)))
+            f_dg = f_root_hi1
+            dg = (np.sin(2.0 * math.pi * f_dg * lt) * 0.65 + np.sin(2.0 * math.pi * (f_dg * 2.0) * lt) * 0.28 + np.sin(2.0 * math.pi * (f_dg * 3.0) * lt) * 0.12) * np.exp(-lt * 3.2)
+            _pan_stereo_pair(st_sfx, idx, _add_reverb(_stereoize(dg * amp * 0.44, delay_ms=12.0, width=0.5)))
 
         elif kind == "pop":
-            ds = min(int(0.09 * SR), n - idx)
+            ds = min(int(0.11 * SR), n - idx)
             lt = np.arange(ds, dtype=np.float32) / SR
-            pop_w = np.sin(2.0 * math.pi * (380.0 * pj + 520.0 * lt * 10.0) * lt) * np.exp(-lt * 48.0)
-            _add_pan(st_sfx, idx, pop_w * amp * 0.55, pan=pan)
+            f_pop = f_root_mid * pj
+            if sfx_kit == "organic_foley":
+                pop_w = np.sin(2.0 * math.pi * (f_pop * 0.85 * np.exp(-lt * 16.0)) * lt) * np.exp(-lt * 38.0)
+            elif sfx_kit == "cyber_digital":
+                pop_w = np.sin(2.0 * math.pi * f_pop * 1.8 * lt) * np.exp(-lt * 46.0)
+            else:
+                pop_w = np.sin(2.0 * math.pi * (f_pop + 460.0 * lt * 10.0) * lt) * np.exp(-lt * 44.0)
+            _add_pan(st_sfx, idx, pop_w * amp * 0.56, pan=pan)
 
         elif kind == "heartbeat":
             ds = min(int(0.45 * SR), n - idx)
             lt = np.arange(ds, dtype=np.float32) / SR
-            b1 = np.sin(2.0 * math.pi * 62.0 * lt) * np.exp(-lt * 16.0)
-            b2 = np.where(lt > 0.16, np.sin(2.0 * math.pi * 55.0 * (lt - 0.16)) * np.exp(-(lt - 0.16) * 14.0), 0.0) * 0.75
+            b1 = np.sin(2.0 * math.pi * max(42.0, f_root_low * 1.1) * lt) * np.exp(-lt * 16.0)
+            b2 = np.where(lt > 0.16, np.sin(2.0 * math.pi * max(38.0, f_root_low * 0.95) * (lt - 0.16)) * np.exp(-(lt - 0.16) * 14.0), 0.0) * 0.75
             _add_pan(st_sfx, idx, np.tanh((b1 + b2) * 1.6) * amp, pan=0.0)
 
         elif kind == "splash":
@@ -884,36 +974,39 @@ def synthesize_sfx_track(duration, sfx_events, weather_spans):
             _pan_stereo_pair(st_sfx, idx, _stereoize(sp * amp * 0.62, delay_ms=13.0, width=0.5))
 
         elif kind == "unlock":
-            ds = min(int(0.26 * SR), n - idx)
+            ds = min(int(0.28 * SR), n - idx)
             lt = np.arange(ds, dtype=np.float32) / SR
-            u1 = np.sin(2.0 * math.pi * 1320.0 * pj * lt) * np.exp(-lt * 22.0)
-            u2 = np.where(lt > 0.08, np.sin(2.0 * math.pi * 1980.0 * pj * (lt - 0.08)) * np.exp(-(lt - 0.08) * 18.0), 0.0)
+            f_u1 = f_root_hi1
+            f_u2 = f_fifth_hi * 2.0 if f_fifth_hi < f_u1 else f_fifth_hi
+            u1 = np.sin(2.0 * math.pi * f_u1 * pj * lt) * np.exp(-lt * 22.0)
+            u2 = np.where(lt > 0.08, np.sin(2.0 * math.pi * f_u2 * pj * (lt - 0.08)) * np.exp(-(lt - 0.08) * 18.0), 0.0)
             _add_pan(st_sfx, idx, (u1 + u2) * amp * 0.52, pan=pan)
 
         elif kind in ("cage_lock", "door_shut"):
-            ds = min(int(0.35 * SR), n - idx)
+            ds = min(int(0.36 * SR), n - idx)
             lt = np.arange(ds, dtype=np.float32) / SR
-            clank = (np.sin(2.0 * math.pi * 290.0 * pj * lt) * 0.5 + np.sin(2.0 * math.pi * 510.0 * pj * lt) * 0.3) * np.exp(-lt * 16.0)
+            clank = (np.sin(2.0 * math.pi * f_root_mid * 0.85 * pj * lt) * 0.5 + np.sin(2.0 * math.pi * f_fifth_hi * 0.6 * pj * lt) * 0.35 + pink[idx:idx + ds] * np.exp(-lt * 32.0) * 0.3) * np.exp(-lt * 15.0)
             _add_pan(st_sfx, idx, clank * amp, pan=pan)
 
         elif kind == "blade_draw":
             ds = min(int(0.38 * SR), n - idx)
             lt = np.arange(ds, dtype=np.float32) / SR
-            f_sw = 1800.0 + 2400.0 * (lt / max(1e-4, ds / SR))
+            f_sw = f_root_hi1 * 1.4 + 2200.0 * (lt / max(1e-4, ds / SR))
             bd = (np.sin(2.0 * math.pi * f_sw * lt) * 0.45 + white[idx:idx + ds] * 0.35) * np.exp(-lt * 7.5)
             _add_pan(st_sfx, idx, bd * amp * 0.52, pan=pan)
 
         elif kind == "church_bell":
             ds = min(int(2.40 * SR), n - idx)
             lt = np.arange(ds, dtype=np.float32) / SR
-            f_bell = 196.0 * pj  # G3 沉重审判钟
+            f_bell = _scale_hz(genome, 0, oct_shift=1) * pj  # 锁死当前主调 1 倍高八度钟声！
+            decay_s = 0.9 if sfx_kit == "cinematic_heavy" else 1.25
             bell = (
-                np.sin(2.0 * math.pi * f_bell * lt) * np.exp(-lt * 1.1) * 0.55
+                np.sin(2.0 * math.pi * f_bell * lt) * np.exp(-lt * decay_s) * 0.55
                 + np.sin(2.0 * math.pi * (f_bell * 2.0) * lt) * np.exp(-lt * 1.6) * 0.32
                 + np.sin(2.0 * math.pi * (f_bell * 2.4) * lt) * np.exp(-lt * 2.2) * 0.25
                 + np.sin(2.0 * math.pi * (f_bell * 4.02) * lt) * np.exp(-lt * 3.8) * 0.16
             )
-            _pan_stereo_pair(st_sfx, idx, _add_reverb(_stereoize(bell * amp * 0.60, delay_ms=17.0, width=0.55)))
+            _pan_stereo_pair(st_sfx, idx, _add_reverb(_stereoize(bell * amp * 0.60, delay_ms=17.0, width=0.58)))
 
         elif kind == "footstep":
             ds = min(int(0.08 * SR), n - idx)
@@ -921,7 +1014,7 @@ def synthesize_sfx_track(duration, sfx_events, weather_spans):
             step_s = (pink[idx:idx + ds] * 0.8 + np.sin(2.0 * math.pi * 95.0 * pj * lt) * 0.5) * np.exp(-lt * 45.0)
             _add_pan(st_sfx, idx, step_s * amp * 0.45, pan=pan)
 
-    return st_sfx
+    return st_sfx, sfx_kit
 
 
 def resolve_bgm_file(bgm_cfg, studio_root, style="phonk", seed_key=""):
@@ -949,8 +1042,7 @@ def resolve_bgm_file(bgm_cfg, studio_root, style="phonk", seed_key=""):
 
 def build_final_audio_wav(duration, sfx_events, weather_spans, audio_cfg, out_wav, ffmpeg_exe, studio_root,
                           seed_key="", music_timeline=None, force_random_seed=False):
-    """生成 44.1kHz 真立体声混音 WAV（默认调用 V3 无限动态卡点作曲引擎，也兼容本地免版权 MP3）"""
-    sfx_st = synthesize_sfx_track(duration, sfx_events, weather_spans)
+    """生成 44.1kHz 真立体声混音 WAV（先谱写动态 BGM 调性与基因，再同步生成同调联动 SFX 套件）"""
     cfg = audio_cfg or {}
     bgm_mode = cfg.get("bgm", "synth")
     bgm_vol = float(cfg.get("bgm_volume", 0.38))
@@ -977,17 +1069,20 @@ def build_final_audio_wav(duration, sfx_events, weather_spans, audio_cfg, out_wa
         bgm_st, genome = compose_dynamic_score(
             duration, tl, seed=seed_val, style_hint=style, bpm=float(bpm) if bpm is not None else None
         )
+        sfx_st, sfx_kit = synthesize_sfx_track_with_kit(duration, sfx_events, weather_spans, seed=seed_val, genome=genome)
         print(f"    [动态作曲] {genome['summary']}", flush=True)
+        print(f"    [联动音效] kit={sfx_kit} | 同调锁音={genome['root_name']} {genome['scale_name']}", flush=True)
         # 在 SFX 强烈撞击时平滑压低 BGM 32% 突出打击质感 (Sidechain Ducking)
         sfx_env = np.max(np.abs(sfx_st), axis=1)
         duck = np.clip(1.0 - sfx_env * 0.45, 0.58, 1.0).astype(np.float32)
         mix = np.tanh(sfx_st * 0.88 + bgm_st * (duck[:, None] * bgm_vol * 1.48))
         _write_wav(out_wav, mix)
-        return {"seed": seed_val, "summary": genome["summary"], "style": style}
+        return {"seed": seed_val, "summary": genome["summary"], "style": style, "sfx_kit": sfx_kit}
 
+    sfx_st, sfx_kit = synthesize_sfx_track_with_kit(duration, sfx_events, weather_spans, seed=seed_val, genome=None)
     if local_bgm is None:
         _write_wav(out_wav, np.tanh(sfx_st * 0.92))
-        return {"seed": None, "summary": "SFX Only", "style": "none"}
+        return {"seed": None, "summary": "SFX Only", "style": "none", "sfx_kit": sfx_kit}
 
     # 使用本地免版权 BGM 通过 FFmpeg sidechain/amix 压混
     tmp_sfx = Path(out_wav).with_name("_tmp_sfx_only.wav")
@@ -1003,7 +1098,7 @@ def build_final_audio_wav(duration, sfx_events, weather_spans, audio_cfg, out_wa
     subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     if tmp_sfx.exists():
         tmp_sfx.unlink()
-    return {"seed": None, "summary": f"Local BGM: {local_bgm.name}", "style": style}
+    return {"seed": None, "summary": f"Local BGM: {local_bgm.name}", "style": style, "sfx_kit": sfx_kit}
 
 
 def _write_wav(path, float_arr):

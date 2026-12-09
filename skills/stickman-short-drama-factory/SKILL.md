@@ -27,7 +27,7 @@ description: 对标 @mindframeanim 的纯血 2D 极简暗黑火柴人 YouTube Sh
    - **V3 无限动态卡点作曲 + 32 种电影级 SFX**：
      - `audio.style` 可填 `"auto"` / `"random"`（全自由乐理组合）或 8 种情绪偏置标签（`phonk`/`satire`/`tension`/`sad_piano`/`cyber_glitch`/`epic_braam`/`dark_trap`/`horror_drone`），引擎会自动扫描震屏、闪切、爆破与水下/结局镜头（支持镜头可选 `"music_cue"` 覆盖：`hook`/`build`/`climax`/`submerged`/`calm`/`silence`/`outro`），在主爆发点前 `0.26s` 自动抽空静音吸气再同步砸下重鼓+Sub-Drop，**每条片默认按片名生成独一无二的专属卡点配乐**；
      - 若 `assets/bgm/` 放入本地免版权 MP3 且 `bgm: "auto"`，引擎会自动按风格匹配并叠加 SFX 闪避压混；
-     - 从 **32 种电影级立体声 SFX** 中每集搭配至少 **4–8 种**分层音效（例如 `riser`、`reverse_swell`、`record_scratch`、`braaam`、`glitch`、`tinnitus`、`coin_shower`、`msg_ping`、`church_bell`、`impact_metal` 等）。
+     - 从 **32 种电影级立体声 SFX** 中每集搭配至少 **4–8 种**分层音效（例如 `riser`、`reverse_swell`、`record_scratch`、`braaam`、`glitch`、`tinnitus`、`coin_shower`、`msg_ping`、`church_bell`、`impact_metal` 等；全部自动跟随 BGM 调性锁音并随机切换 4 大声色套件）。
 3. **自动门禁校验（必过 `ERR=0, WARN=0`）**：
    ```bash
    python code-studio/validate_script.py code-studio/episodes/
