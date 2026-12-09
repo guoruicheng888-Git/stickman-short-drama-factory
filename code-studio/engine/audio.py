@@ -12,10 +12,14 @@ import subprocess
 import wave
 from pathlib import Path
 import numpy as np
+from .composer import compose_dynamic_score, deterministic_seed_from_key
 
 SR = 44100
 
 VALID_BGM_STYLES = (
+    "auto",
+    "random",
+    "procedural",
     "phonk",
     "satire",
     "tension",
@@ -943,22 +947,41 @@ def resolve_bgm_file(bgm_cfg, studio_root, style="phonk", seed_key=""):
     return p if p.is_file() else None
 
 
-def build_final_audio_wav(duration, sfx_events, weather_spans, audio_cfg, out_wav, ffmpeg_exe, studio_root, seed_key=""):
-    """生成 44.1kHz 真立体声混音 WAV 供视频编码直接封装"""
+def build_final_audio_wav(duration, sfx_events, weather_spans, audio_cfg, out_wav, ffmpeg_exe, studio_root,
+                          seed_key="", music_timeline=None, force_random_seed=False):
+    """生成 44.1kHz 真立体声混音 WAV（默认调用 V3 无限动态卡点作曲引擎，也兼容本地免版权 MP3）"""
     sfx_st = synthesize_sfx_track(duration, sfx_events, weather_spans)
     cfg = audio_cfg or {}
     bgm_mode = cfg.get("bgm", "synth")
     bgm_vol = float(cfg.get("bgm_volume", 0.38))
     drop_time = float(cfg.get("drop_time", 10.5))
-    bpm = float(cfg.get("bpm", 118.0))
-    style = cfg.get("style", "phonk")
-    seed = int(cfg.get("seed", 777))
+    bpm = cfg.get("bpm")
+    style = cfg.get("style", "auto")
+
+    # 解析随机作曲种子（--new-music 或 seed=="random" 时随机新曲，否则按片名哈希保证各集天然不重样）
+    raw_seed = cfg.get("seed")
+    if force_random_seed or str(raw_seed).lower() == "random" or str(style).lower() == "random":
+        seed_val = int(np.random.default_rng().integers(10000, 9999999))
+    elif raw_seed is not None:
+        seed_val = int(raw_seed)
+    else:
+        seed_val = deterministic_seed_from_key(f"{style}:{seed_key}")
 
     local_bgm = resolve_bgm_file(bgm_mode, studio_root, style=style, seed_key=seed_key)
     if local_bgm is None and bgm_mode in ("synth", "auto"):
-        synth_fn = BGM_SYNTH_MAP.get(style, synthesize_dark_phonk_bgm)
-        bgm_st = synth_fn(duration, drop_time=drop_time, bpm=bpm, seed=seed)
-        mix = np.tanh(sfx_st * 0.86 + bgm_st * (bgm_vol * 1.48))
+        tl = music_timeline or {
+            "sections": [(0.0, min(3.2, drop_time), "hook"), (min(3.2, drop_time), drop_time, "build"), (drop_time, max(drop_time + 1.0, duration - 4.0), "climax"), (max(drop_time + 1.0, duration - 4.0), duration, "outro")],
+            "hit_points": [(drop_time, 1.0)],
+            "cut_windows": [(max(0.0, drop_time - 0.28), drop_time)] if drop_time > 0.8 else [],
+        }
+        bgm_st, genome = compose_dynamic_score(
+            duration, tl, seed=seed_val, style_hint=style, bpm=float(bpm) if bpm is not None else None
+        )
+        print(f"    [动态作曲] {genome['summary']}", flush=True)
+        # 在 SFX 强烈撞击时平滑压低 BGM 32% 突出打击质感 (Sidechain Ducking)
+        sfx_env = np.max(np.abs(sfx_st), axis=1)
+        duck = np.clip(1.0 - sfx_env * 0.45, 0.58, 1.0).astype(np.float32)
+        mix = np.tanh(sfx_st * 0.88 + bgm_st * (duck[:, None] * bgm_vol * 1.48))
         _write_wav(out_wav, mix)
         return
 
@@ -966,7 +989,7 @@ def build_final_audio_wav(duration, sfx_events, weather_spans, audio_cfg, out_wa
         _write_wav(out_wav, np.tanh(sfx_st * 0.92))
         return
 
-    # 使用本地免版权 BGM 通过 FFmpeg amix 立体声压混
+    # 使用本地免版权 BGM 通过 FFmpeg sidechain/amix 压混
     tmp_sfx = Path(out_wav).with_name("_tmp_sfx_only.wav")
     _write_wav(tmp_sfx, np.tanh(sfx_st * 0.92))
     cmd = [

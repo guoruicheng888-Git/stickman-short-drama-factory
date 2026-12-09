@@ -20,6 +20,7 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
 VALID_STAGES = {"versus_lanes", "split_compare", "story_stage", "director"}
+VALID_MUSIC_CUES = {"auto", "hook", "build", "climax", "drop", "calm", "submerged", "silence", "outro"}
 VALID_ACTIONS = {
     "idle", "stand_tall", "walk", "run", "punch", "push_heavy", "climb_stairs",
     "give_block", "kneel_pain", "sit_quit", "lie_down", "point_mock",
@@ -67,9 +68,15 @@ def validate_json_file(path):
     bgm = audio.get("bgm", "synth")
     if bgm not in ("synth", "auto", "none") and not str(bgm).endswith((".mp3", ".wav", ".m4a", ".ogg")):
         warns.append(f"audio.bgm={bgm} 非内置模式或常见音频后缀")
-    style = audio.get("style", "phonk")
+    style = audio.get("style", "auto")
     if style not in VALID_BGM_STYLES:
         errs.append(f"audio.style 必须为 {VALID_BGM_STYLES} 之一，当前: {style}")
+    seed = audio.get("seed")
+    if seed is not None and str(seed).lower() != "random":
+        try:
+            int(seed)
+        except (TypeError, ValueError):
+            errs.append(f"audio.seed 必须为整数或 'random'，当前: {seed}")
 
     if stage == "versus_lanes":
         lanes = data.get("lanes", [])
@@ -131,6 +138,9 @@ def validate_json_file(path):
         sfx_kinds_used = set()
 
         for si, sh in enumerate(shots):
+            cue = sh.get("music_cue", "auto")
+            if cue not in VALID_MUSIC_CUES:
+                errs.append(f"第 {si+1} 镜存在未知 music_cue: {cue}")
             raw_d = float(sh.get("duration", 0.0))
             eff_d = raw_d / max(0.1, pace)
             if eff_d > 7.0:

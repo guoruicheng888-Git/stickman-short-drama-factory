@@ -1,9 +1,9 @@
 ---
 name: stickman-short-drama-factory
-description: 对标 @mindframeanim 的纯血 2D 极简暗黑火柴人 YouTube Shorts 双引擎生产技能（v4.1）：主力引擎为 Skia 60fps 自由分镜代码工厂（code-studio，支持 30-60s 非鸡汤泛垂直剧情、手持晃动、8 大立体声差异化 BGM + 32 种电影级 SFX）；辅助引擎为豆包快速思考模式强制调用 Seedance 2.5 直出 30s 竖屏提示词（v3.2）。用户要求写剧本、批量生产、换音轨 BGM 或分析参考视频时使用。
+description: 对标 @mindframeanim 的纯血 2D 极简暗黑火柴人 YouTube Shorts 双引擎生产技能（v4.2）：主力引擎为 Skia 60fps 自由分镜代码工厂（code-studio，支持 30-60s 非鸡汤泛垂直剧情、手持晃动、V3 无限程序化动态卡点作曲 + 32 种电影级立体声 SFX + --remux-audio --new-music 1 秒盲盒抽新曲）；辅助引擎为豆包快速思考模式强制调用 Seedance 2.5 直出 30s 竖屏提示词（v3.2）。用户要求写剧本、批量生产、换配乐或分析参考视频时使用。
 ---
 
-# 暗黑火柴人短剧工厂 · 双引擎总控技能（v4.1 · 2026-12-09）
+# 暗黑火柴人短剧工厂 · 双引擎总控技能（v4.2 · 2026-12-09）
 
 本技能支持两条互补产线，面向 **YouTube Shorts 出海英文区 · 100% 原创极简暗黑 2D 实心白线火柴人短剧**：
 
@@ -13,7 +13,7 @@ description: 对标 @mindframeanim 的纯血 2D 极简暗黑火柴人 YouTube Sh
 
 | 产线 | 适用场景 | 交付产物 | 核心优势 |
 |---|---|---|---|
-| **路线 A · Skia 60fps 自由分镜代码工厂（`code-studio/`，主力）** | 批量生产 **30–60 秒** 非鸡汤多元剧情（社交讽刺/百人心理博弈/悬疑反转/数值对比）、需要精准千分位数字、手持晃动与 PC 端一键即发成片 | 1 份 JSON 剧本（由本地 Python **0 额度**渲染出 1080×1920 60fps 立体声 MP4） | 省 5 倍+ AI 额度、**8 大立体声差异化 BGM + 32 种电影 SFX**、可 `--remux-audio` 1 秒无损换歌 |
+| **路线 A · Skia 60fps 自由分镜代码工厂（`code-studio/`，主力）** | 批量生产 **30–60 秒** 非鸡汤多元剧情（社交讽刺/百人心理博弈/悬疑反转/数值对比）、需要精准数字、手持晃动与 PC 端一键即发成片 | 1 份 JSON 剧本（由本地 Python **0 额度**渲染出 1080×1920 60fps 立体声 MP4） | 省 5 倍+ AI 额度、**V3 无限动态卡点作曲（50,000+ 组合 + 自动剧情停拍/炸 Drop + 侧链抽吸）+ 32 种电影 SFX**、1 秒 `--new-music` 盲盒换新曲 |
 | **路线 B · 豆包 Seedance 2.5 提示词直出（v3.2）** | 需要 AI 生成更具手绘光影的 **30 秒**横版闯关成片、无本地渲染环境时 | 9 段纯自然段 1400–2400 字提示词 + 四段交付与运营包 | 粘进豆包快速思考模式直接生成，配 `check_prompt.py` 零错门禁 |
 
 ---
@@ -24,21 +24,22 @@ description: 对标 @mindframeanim 的纯血 2D 极简暗黑火柴人 YouTube Sh
 2. **编写 V2 `director` JSON 剧本**：保存到工作区/插件的 `code-studio/episodes/v2_epXX_<english_slug>.json`，严守：
    - **前 3 秒强制 Hook**：必须同时有冲击大字/气泡 + 震屏/闪切/强动作或博弈水位强事件；
    - **快节奏免剪辑**：`pace` 设为 `1.10–1.30`，单镜有效时长 ≤5 秒，全片自然落在 `30–58s`；
-   - **音频绝对差异化铁律（严禁集集撞歌/同音效）**：
-     - 从 **8 大内置 44.1kHz 立体声 BGM** 中按题材挑选：`phonk`（Cowbell 808 硬核）、`satire`（拨弦响指讽刺）、`tension`（秒表心跳悬疑）、`sad_piano`（大厅钢琴大提琴泪目）、`cyber_glitch`（16 分锯齿电子博弈）、`epic_braam`（史诗铜管战鼓）、`dark_trap`（暗黑铃铛都市）、`horror_drone`（深渊滴水惊悚）；每次批产多集必须使用**互不相同的 `audio.style`**（也可换 `seed` 变奏或在 `assets/bgm/` 放多首本地 MP3 用 `bgm: "auto"` 按风格智能轮换）；
-     - 从 **32 种电影级立体声 SFX** 中每集搭配至少 **4–8 种**分层音效（例如 `riser` 铺垫、`record_scratch` 急刹、`braaam` 爆发、`glitch` 故障、`tinnitus` 晕眩耳鸣、`coin_shower` 撒币、`msg_ping` 气泡提示、`church_bell` 审判钟声等）。
+   - **V3 无限动态卡点作曲 + 32 种电影级 SFX**：
+     - `audio.style` 可填 `"auto"` / `"random"`（全自由乐理组合）或 8 种情绪偏置标签（`phonk`/`satire`/`tension`/`sad_piano`/`cyber_glitch`/`epic_braam`/`dark_trap`/`horror_drone`），引擎会自动扫描震屏、闪切、爆破与水下/结局镜头（支持镜头可选 `"music_cue"` 覆盖：`hook`/`build`/`climax`/`submerged`/`calm`/`silence`/`outro`），在主爆发点前 `0.26s` 自动抽空静音吸气再同步砸下重鼓+Sub-Drop，**每条片默认按片名生成独一无二的专属卡点配乐**；
+     - 若 `assets/bgm/` 放入本地免版权 MP3 且 `bgm: "auto"`，引擎会自动按风格匹配并叠加 SFX 闪避压混；
+     - 从 **32 种电影级立体声 SFX** 中每集搭配至少 **4–8 种**分层音效（例如 `riser`、`reverse_swell`、`record_scratch`、`braaam`、`glitch`、`tinnitus`、`coin_shower`、`msg_ping`、`church_bell`、`impact_metal` 等）。
 3. **自动门禁校验（必过 `ERR=0, WARN=0`）**：
    ```bash
    python code-studio/validate_script.py code-studio/episodes/
    ```
-4. **本地 0 额度渲染与秒级无损调音**：
+4. **本地 0 额度渲染与 1 秒盲盒抽新曲**：
    - 全片 60fps 出片（除非用户明确要求，日常 Agent 不要替用户挂机跑全片渲染，把命令给出即可）：
      ```bash
      python code-studio/render.py code-studio/episodes/v2_epXX_<slug>.json --fps 60
      ```
-   - 若已出片且只改了 `audio.style` 或 `sfx`，用 `--remux-audio` **1 秒无损替换立体声音轨**：
+   - 觉得配乐不够炸或想换一首全新随机卡点 BGM，加 `--remux-audio --new-music` **1 秒无损盲盒重谱新曲**（终端会输出 `seed=xxx` 方便锁定）：
      ```bash
-     python code-studio/render.py code-studio/episodes/v2_epXX_<slug>.json --remux-audio
+     python code-studio/render.py code-studio/episodes/v2_epXX_<slug>.json --remux-audio --new-music
      ```
 
 ---

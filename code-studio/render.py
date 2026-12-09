@@ -20,6 +20,7 @@ if str(STUDIO_DIR) not in sys.path:
 import imageio_ffmpeg
 from engine.core import SkiaContext, W, H
 from engine.audio import build_final_audio_wav
+from engine.composer import extract_music_timeline
 from stages.versus_lanes import prepare_versus_events, render_versus_scene
 from stages.split_compare import prepare_split_events, render_split_scene
 from stages.story_stage import prepare_story_events, render_story_scene
@@ -30,7 +31,7 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
 
-def render_episode(json_path, fps=60, save_preview=False, remux_audio=False):
+def render_episode(json_path, fps=60, save_preview=False, remux_audio=False, new_music=False):
     t_start = time.time()
     p = Path(json_path)
     errs, warns = validate_json_file(p)
@@ -63,11 +64,13 @@ def render_episode(json_path, fps=60, save_preview=False, remux_audio=False):
         raise ValueError(f"未知 stage: {stage}")
 
     duration = prep["duration"]
+    music_tl = extract_music_timeline(script, prep)
 
-    # 1. 合成 44.1kHz 真立体声同步音频轨
+    # 1. 合成 44.1kHz 真立体声自动卡点音频轨
     build_final_audio_wav(
         duration, prep["sfx_events"], prep["weather_spans"],
-        script.get("audio", {"bgm": "synth"}), tmp_wav, ffmpeg_exe, STUDIO_DIR, seed_key=stem
+        script.get("audio", {"bgm": "synth"}), tmp_wav, ffmpeg_exe, STUDIO_DIR,
+        seed_key=stem, music_timeline=music_tl, force_random_seed=new_music
     )
 
     # 若指定 --remux-audio 且原 MP4 已存在，秒级无损替换立体声音轨
@@ -139,6 +142,7 @@ def main():
     ap.add_argument("--fps", type=int, default=60, help="输出帧率（默认 60）")
     ap.add_argument("--preview", action="store_true", help="同时保存 4 张关键帧 PNG 供质检")
     ap.add_argument("--remux-audio", action="store_true", help="无损替换已存在 MP4 的立体声 BGM 与 SFX 音轨（1 秒出片）")
+    ap.add_argument("--new-music", action="store_true", help="强制随机重新谱曲并卡点（盲盒抽新歌）")
     args = ap.parse_args()
 
     target = Path(args.target)
@@ -148,7 +152,7 @@ def main():
         return 2
 
     for f in files:
-        render_episode(f, fps=args.fps, save_preview=args.preview, remux_audio=args.remux_audio)
+        render_episode(f, fps=args.fps, save_preview=args.preview, remux_audio=args.remux_audio, new_music=args.new_music)
     return 0
 
 

@@ -27,7 +27,7 @@
 - `pace`: 全局倍速开关（推荐 `1.10`–`1.30`，无需后期拉剪映变速！实际总时长 = `sum(shot.duration) / pace`，必须在 `28.0–62.0` 秒内）
 - `handheld`: 手持呼吸微晃强度（推荐 `0.35`–`0.55`）
 - `beat_zoom`: 踩鼓点微缩放脉冲（推荐 `0.024`–`0.035`）
-- `audio`: `{"bgm": "synth"|"auto"|"none", "style": "<见下表8种风格>", "bpm": 84-136, "drop_time": 秒, "bgm_volume": 0.36, "seed": 777}`
+- `audio`: `{"bgm": "synth"|"auto"|"none", "style": "auto"|"random"|"<8种情绪偏置>", "seed": "random"|<整数>, "bpm": 84-138, "bgm_volume": 0.38}`（默认自动根据剧情生成不重复专属卡点配乐）
 - `shots`: 至少 4 个镜头对象数组，每镜有效时长建议 `2.2–5.0s`（超过 `5.5s` 警告，`>7.0s` 报错）。
 
 ### 单个镜头 (`shot`) 核心结构
@@ -51,7 +51,8 @@
   - `badge`: 如 `"$0"`、`"$100K"`
 - `bubbles`: 极简短句气泡 `[{"start": 0.4, "end": 2.4, "x": 540, "y": 1100, "text": "TOO LATE.", "color": "red"}]`（单条 ≤28 字符）
 - `overlays`: 冲击大字 `[{"start": 0.0, "end": 3.0, "style": "hook_slam"|"alert_banner"|"flash_stamp"|"cold_ending", "text": "...", "color": "red"|"gold"|"white"|"cyan", "y": 280, "size": 76}]`
-- `sfx`: `[{"time": 1.2, "kind": "<见下表32种音效>", "amp": 0.9, "pan": 0.0}]`（支持微随机音高防重复；还可用 `--remux-audio` 在 1 秒内无损重混音轨）
+- `music_cue` *(可选)*：`"auto"`（默认自动读谱）| `"hook"` | `"build"` | `"climax"` | `"submerged"`（水下低通暗化）| `"calm"` | `"silence"` | `"outro"`
+- `sfx`: `[{"time": 1.2, "kind": "<见下表32种音效>", "amp": 0.9, "pan": 0.0}]`（支持微随机音高防重复；还可用 `--remux-audio --new-music` 1 秒盲盒抽新卡点 BGM）
 
 ---
 
@@ -64,11 +65,12 @@
 
 ---
 
-## 四、8 大立体声差异化 BGM & 32 种电影级 SFX 速查（严禁集集撞歌！）
+## 四、V3 无限动态卡点作曲 & 32 种电影级 SFX 速查（50,000+ 组合永不撞歌！）
 
-> **音频差异化铁律**：批量出 3 集时，**每集必须使用不同的 `audio.style`**，且每集搭配 **至少 4–8 种**贴合节点的电影级 SFX（善用铺垫蓄势 + 反转情绪音效）。已渲染 MP4 若只想换歌或调音效，无需重渲染画面，跑 `python code-studio/render.py <json> --remux-audio` **1 秒无损换音轨**！
+> **V3 全自动动态作曲与毫秒卡点**：引擎内置 `composer.py`（12 调性 × 5 种音阶 × 8 套和弦进行 × 现场主题动机 × 8 套音色 × 6 套鼓组 + 侧链抽吸 + 水下低通），**每条新集默认按片名生成独一无二的专属卡点 BGM**，且自动扫描震屏/闪切/爆破点在爆发前 `0.26s` 抽空静音蓄势再同步炸 Drop！
+> 想要完全随机或觉得某条片音乐不够炸，把 `audio.seed` 设为 `"random"`，或跑 `python code-studio/render.py <json> --remux-audio --new-music` **1 秒钟无损盲盒重谱一首全新卡点 BGM**（满意就把控制台打印的 `seed=xxx` 写进 JSON 锁定）。
 
-### 8 大内置 44.1kHz 立体声 BGM 风格 (`audio.style`)
+### 情绪偏置风格标签 (`audio.style`，留 `"auto"` 或 `"random"` 则全自由组合)
 | 风格 (`style`) | 核心听感与配器 | 推荐 BPM | 最适配题材 |
 |---|---|---|---|
 | `phonk` | 808 Cowbell 金属主旋律 + 饱和 808 滑音 + 三连音 Hi-Hat | 114 | 硬核自律对决、坚持爆发 |

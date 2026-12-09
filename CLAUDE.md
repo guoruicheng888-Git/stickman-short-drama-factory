@@ -1,13 +1,17 @@
-# CLAUDE.md — Stickman Short Drama Factory (v4.1 Dual-Engine)
+# CLAUDE.md — Stickman Short Drama Factory (v4.2 Dual-Engine)
 
 This repository houses two complementary pipelines for creating **YouTube Shorts (9:16, 1080×1920) dark minimalist 2D stickman short dramas** inspired by `@mindframeanim`:
 
-1. **`code-studio/` (Primary Engine — Skia 60fps Code Renderer + 44.1kHz Stereo Audio v2)**
+1. **`code-studio/` (Primary Engine — Skia 60fps Code Renderer + V3 Procedural Beat-Synced Composer)**
    - **Architecture**: Engine & Script Separation. Do **NOT** read or modify `code-studio/engine/` or `code-studio/stages/` when producing daily episodes unless the user explicitly asks to add new visual props or skeletal actions.
-   - **Audio Differentiation Rules (Mandatory)**:
-     - Never reuse the same BGM style across consecutive episodes! Pick from **8 distinct built-in stereo BGM styles**: `phonk`, `satire`, `tension`, `sad_piano`, `cyber_glitch`, `epic_braam`, `dark_trap`, `horror_drone` (and vary `seed` or drop multiple `.mp3` files into `code-studio/assets/bgm/` for smart rotation with `bgm: "auto"`).
-     - Enrich every episode with **4–8+ distinct cinematic stereo SFX** from the **32 built-in SFX kinds** (e.g., `riser`, `reverse_swell`, `record_scratch`, `braaam`, `impact_metal`, `glitch`, `tinnitus`, `glass_break`, `coin_shower`, `countdown`, `msg_ping`, `shutter`, `ding`, `church_bell`, `blade_draw`, `vine_boom`, `kick`, `button_click`, `alarm`, `unlock`, `splash`, `heartbeat`).
-     - If an MP4 already exists and only audio (`audio.style` / `sfx`) changed, tell the user to run `--remux-audio` for a **1-second lossless remux** instead of re-rendering video frames.
+   - **V3 Procedural Beat-Synced Music & Audio Rules**:
+     - `composer.py` synthesizes unique 44.1kHz stereo scores per episode (`12 keys × 5 dark scales × 8 progressions × generative motifs × 8 timbres × 6 drum grooves` + sidechain pumping + underwater low-pass filtering). It automatically reads `shakes`, `bursts`, `transition_in`, and `bg_style` to insert pre-drop silence cuts (`-0.26s`) and millisecond-synced drops.
+     - Use `"style": "auto"` / `"random"` or any of the 8 emotion bias tags (`phonk`, `satire`, `tension`, `sad_piano`, `cyber_glitch`, `epic_braam`, `dark_trap`, `horror_drone`), and optionally set per-shot `"music_cue"` (`hook`, `build`, `climax`, `submerged`, `calm`, `silence`, `outro`).
+     - Enrich every episode with **4–8+ distinct cinematic stereo SFX** from the **32 built-in SFX kinds** (`riser`, `reverse_swell`, `record_scratch`, `braaam`, `impact_metal`, `glitch`, `tinnitus`, `glass_break`, `coin_shower`, `countdown`, `msg_ping`, `shutter`, `ding`, `church_bell`, `blade_draw`, `vine_boom`, `kick`, etc.).
+     - To audition a brand-new random beat-synced track in **1 second** without re-rendering video frames, tell the user to run:
+       ```bash
+       python code-studio/render.py code-studio/episodes/<target>.json --remux-audio --new-music
+       ```
    - **Episode Creation Workflow**:
      1. Read **only** `code-studio/PROMPT_FOR_LIGHT_MODEL.md` and one sample JSON such as `code-studio/episodes/v2_ep01_100_dollar_test.json`.
      2. Write new `stage: "director"` JSON scripts to `code-studio/episodes/v2_epXX_<english_slug>.json`.

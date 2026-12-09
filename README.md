@@ -1,7 +1,7 @@
-# 暗黑火柴人短剧工厂 · 双引擎团队插件仓库（v4.1）
+# 暗黑火柴人短剧工厂 · 双引擎团队插件仓库（v4.2）
 
 > 本仓库封装了 **对标 `@mindframeanim` 纯血 2D 极简暗黑实心白线火柴人 YouTube Shorts 双引擎生产系统**：
-> - **主力引擎 · `code-studio/`（Skia 60fps 自由分镜导演代码工厂 V2 + 立体声音频引擎 v2）**：引擎与剧本彻底分离，支持 30–60s 自由时长、前 3 秒强制 Hook、全程手持微晃 + 冲击震屏 + 踩鼓点缩放、26 种动作原语、6 大空间（聚光灯/悬崖/涨水密室/百人矩阵/红按钮/看板）、气泡与身份配件；内置 **8 大 44.1kHz 立体声差异化 BGM（`phonk`/`satire`/`tension`/`sad_piano`/`cyber_glitch`/`epic_braam`/`dark_trap`/`horror_drone`）+ 32 种电影级分层立体声 SFX**（并支持 `assets/bgm/` 多曲智能轮换与 `--remux-audio` 1 秒无损换音轨），**AI 只写 JSON 剧本，电脑本地 0 AI 额度出 60fps 高清 MP4**。
+> - **主力引擎 · `code-studio/`（Skia 60fps 自由分镜导演工厂 V2 + V3 无限动态卡点作曲引擎）**：引擎与剧本彻底分离，支持 30–60s 自由时长、前 3 秒强制 Hook、全程手持微晃 + 冲击震屏 + 踩鼓点缩放、26 种动作原语、6 大空间（聚光灯/悬崖/涨水密室/百人矩阵/红按钮/看板）、气泡与身份配件；内置 **`composer.py` 程序化动态卡点作曲（50,000+ 乐理基因永不撞歌，自动读谱停拍抽空、毫秒级 Drop 与水下低通 + 侧链抽吸）+ 32 种电影级立体声 SFX**，支持 `--remux-audio --new-music` 1 秒盲盒抽新曲，**AI 只写 JSON 剧本，电脑本地 0 AI 额度出 60fps 高清 MP4**。
 > - **辅助引擎 · `skills/stickman-short-drama-factory/`（豆包 Seedance 2.5 v3.2 提示词技能）**：支持 30 秒纯文直出提示词与 `check_prompt.py` 自动校验。
 
 ---
@@ -11,7 +11,7 @@
 ```text
 stickman-short-drama-factory/
 ├── CLAUDE.md                                # Claude Code 自动读取的双引擎操作总控指南
-├── plugin.json                              # Antigravity 标准插件清单 (v4.1.0)
+├── plugin.json                              # Antigravity 标准插件清单 (v4.2.0)
 ├── .gitignore                               # 自动屏蔽 key.txt 密钥、output/*.mp4 与音频缓存
 ├── update.bat                               # Windows 使用者双击 1 秒同步最新版脚本
 ├── code-studio/                             # ★ V2 Skia 60fps 自由分镜代码渲染工厂
