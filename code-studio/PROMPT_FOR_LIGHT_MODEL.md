@@ -12,10 +12,11 @@
    ```powershell
    python code-studio/validate_script.py code-studio/episodes/v2_epXX_<英文名>.json
    ```
-3. **60fps 渲染输出 MP4**（0 AI 额度消耗）：
+3. **60fps 增量渲染输出 MP4（0 AI 额度消耗，自动跳过已渲染旧集并归档入 `成片库/`）**：
    ```powershell
-   python code-studio/render.py code-studio/episodes/v2_epXX_<英文名>.json --fps 60 --preview
+   python code-studio/render.py code-studio/episodes/ --fps 60 --only-new
    ```
+   *(单集渲染或指定预览：`python code-studio/render.py code-studio/episodes/v2_epXX_<英文名>.json --fps 60 --preview`)*
 
 ---
 
@@ -100,3 +101,21 @@
    - **暗黑心理博弈实验**（如百人红按钮、囚徒困境、最后一个人得奖金、投票淘汰赛）
    - **高能悬疑反转微剧**（如倒叙冷开场、密室涨水误导反转、以为谋杀其实救命）
    - **反套路现实洞察**（如 99% 人顺从的谎言、延迟代价、时间天平）
+
+---
+
+## 六、防串台 / 防站桩 / 防遮挡 5 条质量红线（轻量档与 High 档均必守）
+
+1. **严禁照抄参考样例的特有场景道具（防串台）**：
+   - 仅用参考 JSON 学「结构字段与节奏语法」，**严禁**把职场/社交/街头题材硬塞进 `cliff`（悬崖）或 `underwater` / `water_level` / `ankle_trap`（水下密室与铁夹）！道具必须严格服务于本集世界观。
+2. **严禁整镜写死坐标纯 `idle` 站桩（防呆板）**：
+   - 凡持续 `> 2.5s` 的镜头，**严禁**全场角色既无位移又只做单一 `idle`！必须至少使用一项动态变化：`x_keyframes` 走位进退、`facing_spans` 转身、`color_spans` / `badge_spans` 情绪身份反转、两段式 `actions` 切换，或 `bar_chart` / `cash_pile` / `crowd_grid` 数值动态推进。
+3. **1080×1920 构图防撞车安全尺寸（防遮挡）**：
+   - 双人对话/对峙 `x` 间距保持 **`≥ 260px`**（例如站 `320` 与 `760`）；
+   - 同框含角色抢按 **`big_button`** 时，按钮 `scale` 严控在 **`0.75–0.82`**，角色站在 **`x ≤ 360`** 与 **`x ≥ 720`**，避免身体与按钮重叠；
+   - **`crowd_grid.cy`** 放在 **`760–860`** 留出下方空间，`bubbles` 气泡放在 **`y = 1020–1150`**（头顶上方），顶部 **`overlays.y`** 放在 **`230–340`** 避开手机底部进度条和右上角图标。
+4. **镜头衔接与信息密度（防空镜、防突兀）**：
+   - 不要连续 2 镜以上顶部既无 `overlays` 字幕又无强道具变化，否则观众划走率飙升；
+   - 倒叙/反转类剧本必须因果严密，禁止在无铺垫镜头突然凭空出现无关路人欢呼或莫名换装。
+5. **高潮前蓄势音效联动**：
+   - 反转打脸、按下按钮或破门大爆发前 `0.8–1.5s`，优先搭配 `riser` / `reverse_swell` / `record_scratch`，落点再配 `vine_boom` / `braaam` / `zap` / `unlock`，节奏张力拉满。

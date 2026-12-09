@@ -36,6 +36,22 @@ if hasattr(sys.stdout, "reconfigure"):
 DEFAULT_ARCHIVE_DIR = STUDIO_DIR.parent / "成片库"
 
 
+def _disable_windows_quick_edit():
+    """禁用 Windows cmd 快速编辑模式，防止鼠标误点黑框时渲染进程被冻结"""
+    if sys.platform != "win32":
+        return
+    try:
+        import ctypes
+        kernel32 = ctypes.windll.kernel32
+        handle = kernel32.GetStdHandle(-10)  # STD_INPUT_HANDLE
+        mode = ctypes.c_uint32()
+        if kernel32.GetConsoleMode(handle, ctypes.byref(mode)):
+            new_mode = (mode.value & ~0x0040) | 0x0080  # 清除 QUICK_EDIT，保留 EXTENDED_FLAGS
+            kernel32.SetConsoleMode(handle, new_mode)
+    except Exception:
+        pass
+
+
 def _slugify_title(title, fallback_stem):
     """将英文 title 清洗为全英文文件夹后缀(大写下划线)与视频名后缀(Title_Case下划线)"""
     raw = str(title or "").replace("$", " Dollar ")
@@ -377,6 +393,7 @@ def _inspect_dry_run(json_path, only_new=False):
 
 
 def main():
+    _disable_windows_quick_edit()
     ap = argparse.ArgumentParser(description="Skia 60fps 火柴人短剧代码工厂渲染器")
     ap.add_argument("target", help="JSON 剧本文件或包含多个 JSON 的目录")
     ap.add_argument("--fps", type=int, default=60, help="输出帧率（默认 60）")

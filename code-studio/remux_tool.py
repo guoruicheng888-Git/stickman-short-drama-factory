@@ -29,6 +29,22 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
 
+def _disable_windows_quick_edit():
+    """禁用 Windows cmd 快速编辑模式，防止鼠标误点黑框冻结换歌工具"""
+    if sys.platform != "win32":
+        return
+    try:
+        import ctypes
+        kernel32 = ctypes.windll.kernel32
+        handle = kernel32.GetStdHandle(-10)  # STD_INPUT_HANDLE
+        mode = ctypes.c_uint32()
+        if kernel32.GetConsoleMode(handle, ctypes.byref(mode)):
+            new_mode = (mode.value & ~0x0040) | 0x0080
+            kernel32.SetConsoleMode(handle, new_mode)
+    except Exception:
+        pass
+
+
 def _prepare_by_stage(script):
     st = script["stage"]
     if st == "versus_lanes":
@@ -121,6 +137,7 @@ def lock_seed_to_json(json_path, seed, free_random=False):
 
 
 def main():
+    _disable_windows_quick_edit()
     ap = argparse.ArgumentParser(description="单视频专属 1 秒重抽 V3 卡点 BGM 工具")
     ap.add_argument("--json", required=True, help="对应剧本 JSON 路径")
     ap.add_argument("--mp4", required=True, help="当前文件夹内的目标 MP4 路径")
